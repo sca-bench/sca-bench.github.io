@@ -1,0 +1,171 @@
+/**
+ * Scoring section. Terminal window styles come from the Trusted OSS home page
+ * hero (MIT, see NOTICE).
+ */
+
+:root {
+  /* 터미널 목업은 문서 표면과 같은 평면 카드로 둔다. 어두운 카드, 회전, 그림자를 쓰지 않는다. */
+  --term-bg: var(--ifm-color-emphasis-100);
+  --term-bar: var(--ifm-color-emphasis-200);
+  --term-br: var(--ifm-color-emphasis-300);
+  --term-ink: #202124;
+  --term-ink-2: #3c4043;
+  --term-ink-3: #5f6368;
+  --term-accent: var(--teal-700);
+  --term-ok: #1e8e3e;
+  --term-chip-bg: var(--teal-50);
+  --term-chip-br: var(--teal-100);
+  --term-chip-fg: var(--teal-900);
+}
+
+html[data-theme="dark"] {
+  --term-ink: #e8eaed;
+  --term-ink-2: #bdc1c6;
+  --term-ink-3: #9aa0a6;
+  --term-accent: var(--teal-300);
+  --term-ok: #81c995;
+  --term-chip-bg: #1c3532;
+  --term-chip-br: #2a4f4a;
+  --term-chip-fg: #d3f3ed;
+}
+
+.scoring {
+  padding: var(--space-section) 0;
+  background: var(--ifm-background-color);
+}
+
+.sectionHeader {
+  max-width: 60ch;
+  margin-bottom: 2.75rem;
+}
+
+.sectionHeader h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ifm-heading-color);
+}
+
+.sectionHeader p {
+  margin: 0;
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 996px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 재채점 명령을 보여 주는 윈도우 목업 */
+.visual {
+  width: 100%;
+}
+
+.window {
+  border: 1px solid var(--term-br);
+  border-radius: 12px;
+  background: var(--term-bg);
+  overflow: hidden;
+  text-align: left;
+}
+
+.windowBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.6rem 0.85rem;
+  background: var(--term-bar);
+  border-bottom: 1px solid var(--term-br);
+}
+
+.windowBar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--term-ink-3);
+}
+
+.windowTitle {
+  margin-left: 0.5rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  color: var(--term-ink-3);
+}
+
+.windowBody {
+  padding: 1rem 1.1rem 1.2rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.cmd {
+  margin: 0;
+  color: var(--term-ink);
+}
+
+.prompt {
+  color: var(--term-accent);
+  margin-right: 0.4rem;
+}
+
+.muted {
+  margin: 0;
+  color: var(--term-ink-2);
+}
+
+.gen {
+  margin: 0;
+  color: var(--term-ink);
+}
+
+.check {
+  color: var(--term-ok);
+  margin-right: 0.45rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.chips span {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.78rem;
+  color: var(--term-chip-fg);
+  background: var(--term-chip-bg);
+  border: 1px solid var(--term-chip-br);
+}
+
+.poweredBy {
+  margin: 1.1rem 0 0;
+  font-size: 0.875rem;
+  color: var(--hero-ink-3);
+}
+
+.poweredByLink {
+  color: var(--hero-ink-2);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.poweredByLink:hover {
+  color: var(--hero-ink);
+}
+

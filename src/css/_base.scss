@@ -9,7 +9,7 @@
 
 /* 버튼, 다크 토큰 블록, 폰트, 본문 레이아웃 골격 */
 
-/* ── Buttons (Google AI Studio풍: 필 블루 / 깔끔한 아웃라인) ────── */
+/* ── Buttons (청록 채움 / 깔끔한 아웃라인) ────── */
 .button {
   border-radius: 8px;
   font-weight: 600;
@@ -72,20 +72,22 @@ html[data-theme="dark"] {
     transparent
   );
 
-  /* 주색: 다크 모드에서는 밝은 블루로(Material dark, 가시성) */
-  /* 다크에서는 텍스트와 채움이 같은 blue-300 이다. 본문 배경 위 8.16:1,
-     카드 배경 위 7.35:1 로 둘 다 여유가 있어 분리할 이유가 없다 */
-  --brand-text: var(--g-blue-300);
-  --brand-fill: var(--g-blue-300);
-  --brand-fill-fg: #062330;
-  --ifm-color-primary: var(--g-blue-300);
-  --ifm-color-primary-dark: var(--g-blue-400);
-  --ifm-color-primary-darker: var(--g-blue-500);
-  --ifm-color-primary-darkest: var(--g-blue-600);
-  --ifm-color-primary-light: var(--g-blue-200);
-  --ifm-color-primary-lighter: var(--g-blue-100);
-  --ifm-color-primary-lightest: var(--g-blue-50);
-  --ifm-color-primary-75: rgba(138, 180, 248, 0.72);
+  /* 주색: 다크 모드에서는 밝은 청록(teal-300). 본문 배경(#1b1b1d) 위 8.69:1,
+     카드 배경(#242526) 위 7.76:1 이라 텍스트와 채움을 분리하지 않는다.
+     채움 위 글자는 짙은 청록(#062b26, 7.68:1)이다 */
+  --brand-text: var(--teal-300);
+  --brand-fill: var(--teal-300);
+  --brand-fill-fg: #062b26;
+  --brand-mark: var(--teal-400);
+  --ifm-color-primary: var(--teal-300);
+  --ifm-color-primary-dark: var(--teal-400);
+  --ifm-color-primary-darker: var(--teal-500);
+  --ifm-color-primary-darkest: var(--teal-600);
+  --ifm-color-primary-light: var(--teal-200);
+  --ifm-color-primary-lighter: var(--teal-100);
+  --ifm-color-primary-lightest: var(--teal-50);
+  --ifm-color-primary-75: rgba(102, 201, 184, 0.72);
+  --brand-shadow: rgba(102, 201, 184, 0.16);
 
   --key-shadow:
     inset 0 -2px 0 0 var(--dark), inset 0 0 1px 1px var(--light),

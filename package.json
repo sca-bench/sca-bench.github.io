@@ -23,6 +23,7 @@
     "write-translations": "docusaurus write-translations",
     "leaderboard": "sh scripts/build-leaderboard.sh",
     "check:private-names": "sh scripts/check-private-names.sh build",
+    "check:home-ranking": "node scripts/check-home-ranking.mjs build",
     "tsc": "tsc --noEmit"
   },
   "browserslist": {

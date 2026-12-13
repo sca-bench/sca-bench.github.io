@@ -137,7 +137,25 @@ const config: Config = {
       } satisfies Preset.Options,
     ],
   ],
-  plugins: ['docusaurus-plugin-sass'],
+  plugins: [
+    'docusaurus-plugin-sass',
+    // Home page ranking of the latest round. scripts/build-leaderboard.sh writes
+    // the JSON from the benchmark results; without it the ranking is omitted.
+    function latestRoundPlugin() {
+      return {
+        name: 'latest-round',
+        async loadContent() {
+          const file = path.join(__dirname, 'src', 'data', 'latest-round.json');
+          return fs.existsSync(file)
+            ? JSON.parse(fs.readFileSync(file, 'utf8'))
+            : null;
+        },
+        async contentLoaded({content, actions}) {
+          actions.setGlobalData({round: content});
+        },
+      };
+    },
+  ],
   themeConfig: {
     colorMode: {
       defaultMode: 'light',
@@ -160,10 +178,12 @@ const config: Config = {
       },
       items: [
         {
-          type: 'docSidebar',
-          sidebarId: 'docs',
+          // A plain link instead of type docSidebar: the sidebar item would also
+          // be active on Methodology and Submit, which have their own items.
+          to: '/docs',
           label: 'Docs',
           position: 'left',
+          activeBaseRegex: '^/(ko/)?docs(/(?!(methodology|submit)(/|$))|$)',
         },
         {
           type: 'html',

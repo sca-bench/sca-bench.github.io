@@ -14,7 +14,7 @@
 
   /* ── 랜딩 토큰 (모노크롬 · 테마 인지) ──────────────────────────
      Hero는 페이지 배경과 이어지는 라이트/다크 인지 표면.
-     색 악센트는 주색 팔레트(--g-blue-*, 단일 소스)를 미세하게만 사용. */
+     색 악센트는 주색 팔레트(--teal-*, 단일 소스)를 미세하게만 사용. */
 
   --space-section: 6rem;
 
@@ -31,8 +31,8 @@
     var(--ifm-color-primary) 9%,
     transparent
   );
-  --sidebar-active-item-background: var(--g-blue-50);
-  --docs-rating-background: #64d7ff33;
+  --sidebar-active-item-background: var(--teal-50);
+  --docs-rating-background: color-mix(in srgb, var(--teal-500) 14%, transparent);
   --key-shadow:
     inset 0 -2px 0 0 var(--ifm-hr-border-color), inset 0 0 1px 1px #fff,
     0 1px 2px 1px rgba(30, 35, 90, 0.3);
@@ -68,37 +68,39 @@
     "Liberation Mono", "Courier New", monospace;
 
   --ifm-background-color: white;
-  /* ── Material 블루 팔레트 (Google Blue, 단일 소스) ──────────────
-     POSITIONING §5·§6 업데이트로 브랜드 주색을 Google 블루로 채택.   */
-  --g-blue-50: #e8f0fe;
-  --g-blue-100: #d2e3fc;
-  --g-blue-200: #aecbfa;
-  --g-blue-300: #8ab4f8;
-  --g-blue-400: #669df6;
-  --g-blue-500: #4285f4;
-  --g-blue-600: #1a73e8;
-  --g-blue-700: #1967d2;
-  --g-blue-800: #185abc;
-  --g-blue-900: #174ea6;
+  /* ── 청록 팔레트(SCA Bench 대표 색, 단일 소스) ──────────────────
+     500 은 로고 막대와 장식(비텍스트 UI, 순백 위 3.38:1)에만 쓴다.
+     텍스트와 채움은 순백 위 대비를 계산해 600 이상을 쓴다. */
+  --teal-50: #e7f6f3;
+  --teal-100: #c6ebe4;
+  --teal-200: #9adbcf;
+  --teal-300: #66c9b8;
+  --teal-400: #35b4a0;
+  --teal-500: #0f9d8a;
+  --teal-600: #0b7a6b;
+  --teal-700: #0a6c5f;
+  --teal-800: #095e53;
+  --teal-900: #074a41;
 
-  /* ── 주색: 텍스트용과 채움용을 분리한다 (진단 B-6) ──────────────
-     blue-600 은 순백 위 4.51:1 로 AA 하한을 0.01 넘긴다. 틴트가 조금만
-     들어가면 4.07~4.19 로 미달하므로 텍스트는 blue-700(순백 5.37,
-     틴트 4.86~5.00)을 쓴다. 큰 면적 채움은 blue-600 을 유지한다.
-     승인 지점 3(2026-09-03)에서 "분리 유지" 로 확정. */
-  --brand-text: var(--g-blue-700);
-  --brand-fill: var(--g-blue-600);
+  /* ── 주색: 텍스트용과 채움용을 분리한다 ─────────────────────────
+     teal-600 은 순백 위 5.24:1(흰 글자를 얹어도 같은 값), 표 줄무늬(#fafafa)
+     위 5.02:1, 섹션 회색(#f5f6f7) 위 4.84:1 이다. 옅은 틴트 위 텍스트는
+     teal-700(순백 6.32, teal-50 위 5.68, 주색 14% 틴트 위 5.19)을 쓴다. */
+  --brand-text: var(--teal-700);
+  --brand-fill: var(--teal-600);
   --brand-fill-fg: #fff;
+  --brand-mark: var(--teal-500);
 
-  /* 주색 = Google 블루 #1a73e8 */
-  --ifm-color-primary: var(--g-blue-600);
-  --ifm-color-primary-dark: var(--g-blue-700);
-  --ifm-color-primary-darker: var(--g-blue-800);
-  --ifm-color-primary-darkest: var(--g-blue-900);
-  --ifm-color-primary-light: var(--g-blue-500);
-  --ifm-color-primary-lighter: var(--g-blue-400);
-  --ifm-color-primary-lightest: var(--g-blue-300);
-  --ifm-color-primary-75: rgba(26, 115, 232, 0.72);
+  /* 주색 = 청록 #0b7a6b */
+  --ifm-color-primary: var(--teal-600);
+  --ifm-color-primary-dark: var(--teal-700);
+  --ifm-color-primary-darker: var(--teal-800);
+  --ifm-color-primary-darkest: var(--teal-900);
+  --ifm-color-primary-light: var(--teal-500);
+  --ifm-color-primary-lighter: var(--teal-400);
+  --ifm-color-primary-lightest: var(--teal-300);
+  --ifm-color-primary-75: rgba(11, 122, 107, 0.72);
+  --brand-shadow: rgba(11, 122, 107, 0.14);
   /* ── 타입 스케일: 시안 A(개발자 제품 문서형) ────────────────────
      승인 지점 3 에서 선택. 크기는 rem 이라 브라우저 글꼴 설정을 따른다(B-4).
      제목은 굵기로 본문과 거리를 벌린다(B-3). 현행은 h1~h4 가 전부 400 이라
@@ -160,7 +162,7 @@ body {
 }
 
 html[data-theme="light"] {
-  /* 본문 링크는 텍스트 주색(blue-700). 틴트 표면 위에서도 AA 를 유지한다(B-6) */
+  /* 본문 링크는 텍스트 주색(teal-700). 틴트 표면 위에서도 AA 를 유지한다 */
   --ifm-link-color: var(--brand-text);
   --ifm-link-hover-decoration: underline;
 }

@@ -10,6 +10,8 @@ SCA Bench measures how accurately SCA tools describe what software actually ship
 
 ## Neutrality principles
 
+The operator is a maintainer of OWASP BomLens, one of the measured tools. For that reason the principles below apply the same rules to every tool, BomLens included, and publish the raw output behind every score so that anyone can check it.
+
 - No paid rankings. Listing and submission are free, and every tool is displayed under the same rules.
 - Ground truth comes from builds and installs, never from tool output, and each ground truth file records how it was derived.
 - Scoring axes come from public standards (such as the CISA SBOM minimum elements and the G7 minimum elements for AI SBOMs) and the published roadmap, not from the feature list of any one tool. Axes on which a maintainer's own tool does poorly are included in the same round.

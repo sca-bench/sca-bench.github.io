@@ -6,6 +6,7 @@
 import React from 'react';
 
 import Hero from './Hero';
+import Scoring from './Scoring';
 import Why from './Why';
 import Showcase from './Showcase';
 import Tools from './Tools';
@@ -17,6 +18,7 @@ export default function Home() {
     <>
       <Hero />
       <main>
+        <Scoring />
         <Roadmap />
         <Why />
         <Tools />

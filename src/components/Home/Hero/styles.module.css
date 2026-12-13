@@ -1,6 +1,6 @@
 /**
- * Adapted from the Trusted OSS website (MIT, see NOTICE). Original note: Hero styles, Gemini 랜딩 톤(그라데이션 히어로 밴드)
- * 색은 중립 Material 블루 계열 그라데이션(POSITIONING §5: 다색 제품 팔레트·포털 네이비 미채택).
+ * Adapted from the Trusted OSS website (MIT, see NOTICE). Original note: Hero styles.
+ * 색은 SCA Bench 대표 색인 청록 팔레트(--teal-*)에서 가져온다.
  */
 
 /* Hero 전용 토큰, 테마 인지형 (승인 지점 3: 시안 A, Hero 는 시안 그대로).
@@ -14,30 +14,18 @@
   --hero-ink: #1c1e21;
   --hero-ink-2: #454b53;
   --hero-ink-3: #5f636e;
-  --hero-accent: var(--g-blue-700);
-  --hero-chip-bg: #eaf1fd;
-  --hero-chip-br: #cfe0fb;
-  --hero-chip-fg: var(--g-blue-800);
+  --hero-accent: var(--teal-700);
+  --hero-chip-bg: var(--teal-50);
+  --hero-chip-br: var(--teal-100);
+  --hero-chip-fg: var(--teal-800);
   --hero-cta-bg: var(--brand-fill);
   --hero-cta-fg: #fff;
-  --hero-cta-bg-hover: var(--g-blue-700);
+  --hero-cta-bg-hover: var(--teal-700);
   --hero-surface: #fff;
   --hero-surface-hover: #eef0f4;
   --hero-surface-fg: #1c1e21;
   --hero-line: #c4c8cf;
 
-  /* 터미널 목업은 문서 표면과 같은 평면 카드로 둔다. 어두운 카드, 회전, 그림자를 쓰지 않는다. */
-  --term-bg: var(--ifm-color-emphasis-100);
-  --term-bar: var(--ifm-color-emphasis-200);
-  --term-br: var(--ifm-color-emphasis-300);
-  --term-ink: #202124;
-  --term-ink-2: #3c4043;
-  --term-ink-3: #5f6368;
-  --term-accent: var(--g-blue-700);
-  --term-ok: #1e8e3e;
-  --term-chip-bg: #e8f0fe;
-  --term-chip-br: #d2e3fc;
-  --term-chip-fg: #174ea6;
 }
 
 html[data-theme="dark"] {
@@ -45,26 +33,18 @@ html[data-theme="dark"] {
   --hero-ink: #fff;
   --hero-ink-2: #dfe4ee;
   --hero-ink-3: #b8c0d3;
-  --hero-accent: var(--g-blue-300);
-  --hero-chip-bg: #1f2f57;
-  --hero-chip-br: #33487a;
-  --hero-chip-fg: #dbe6ff;
-  --hero-cta-bg: #fff;
-  --hero-cta-fg: #143a82;
-  --hero-cta-bg-hover: #e7ecf5;
-  --hero-surface: #1d376c;
-  --hero-surface-hover: #294585;
+  --hero-accent: var(--teal-300);
+  --hero-chip-bg: #173a35;
+  --hero-chip-br: #24534c;
+  --hero-chip-fg: #d3f3ed;
+  --hero-cta-bg: var(--teal-300);
+  --hero-cta-fg: #062b26;
+  --hero-cta-bg-hover: var(--teal-200);
+  --hero-surface: #1f2e2c;
+  --hero-surface-hover: #29403d;
   --hero-surface-fg: #fff;
-  --hero-line: #52689c;
+  --hero-line: #5e837d;
 
-  --term-ink: #e8eaed;
-  --term-ink-2: #bdc1c6;
-  --term-ink-3: #9aa0a6;
-  --term-accent: var(--g-blue-300);
-  --term-ok: #81c995;
-  --term-chip-bg: #24365e;
-  --term-chip-br: #33487a;
-  --term-chip-fg: #dbe6ff;
 }
 
 .hero {
@@ -180,6 +160,7 @@ html[data-theme="dark"] {
 }
 
 .metaItem {
+  font-variant-numeric: tabular-nums;
   position: relative;
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.78rem;
@@ -198,121 +179,9 @@ html[data-theme="dark"] {
   transform: translateY(-50%);
 }
 
-/* 제품 비주얼, 에이전트가 산출물을 생성하는 윈도우 목업 */
-.visual {
-  width: 100%;
-  max-width: 540px;
-  margin: 3.5rem auto 0;
-}
-
-.window {
-  border: 1px solid var(--term-br);
-  border-radius: 12px;
-  background: var(--term-bg);
-  overflow: hidden;
-  text-align: left;
-}
-
-.windowBar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0.6rem 0.85rem;
-  background: var(--term-bar);
-  border-bottom: 1px solid var(--term-br);
-}
-
-.windowBar i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--term-ink-3);
-}
-
-.windowTitle {
-  margin-left: 0.5rem;
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 0.8rem;
-  color: var(--term-ink-3);
-}
-
-.windowBody {
-  padding: 1rem 1.1rem 1.2rem;
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 0.875rem;
-  line-height: 1.7;
-}
-
-.cmd {
-  margin: 0;
-  color: var(--term-ink);
-}
-
-.prompt {
-  color: var(--term-accent);
-  margin-right: 0.4rem;
-}
-
-.muted {
-  margin: 0;
-  color: var(--term-ink-2);
-}
-
-.gen {
-  margin: 0;
-  color: var(--term-ink);
-}
-
-.check {
-  color: var(--term-ok);
-  margin-right: 0.45rem;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.85rem;
-}
-
-.chips span {
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  font-family: var(--ifm-font-family-base);
-  font-size: 0.78rem;
-  color: var(--term-chip-fg);
-  background: var(--term-chip-bg);
-  border: 1px solid var(--term-chip-br);
-}
-
-.poweredBy {
-  margin: 1.1rem 0 0;
-  font-size: 0.875rem;
-  color: var(--hero-ink-3);
-}
-
-.poweredByLink {
-  color: var(--hero-ink-2);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.poweredByLink:hover {
-  color: var(--hero-ink);
-}
-
 @media (max-width: 640px) {
   .hero {
     padding: 5rem 0 4rem;
-  }
-
-  .visual {
-    margin-top: 2.5rem;
-  }
-
-  .window {
-    transform: none;
   }
 
   .ctas {
