@@ -1,0 +1,18 @@
+{
+  "title": {
+    "message": "SCA Bench",
+    "description": "The title in the navbar"
+  },
+  "item.label.Docs": {
+    "message": "문서",
+    "description": "Navbar item with label Docs"
+  },
+  "item.label.Methodology": {
+    "message": "방법론",
+    "description": "Navbar item with label Methodology"
+  },
+  "item.label.Submit your tool": {
+    "message": "도구 제출",
+    "description": "Navbar item with label Submit your tool"
+  }
+}

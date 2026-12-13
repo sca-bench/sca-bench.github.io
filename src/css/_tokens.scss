@@ -1,0 +1,170 @@
+/**
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+@use "shared";
+
+/* 색·타이포·여백 토큰 선언과 테마별 재정의 */
+
+:root {
+  /* 중립 딥 배경, 포털 주색(#0f172a)과 의도적으로 구분된 중립 톤 */
+
+  /* ── 랜딩 토큰 (모노크롬 · 테마 인지) ──────────────────────────
+     Hero는 페이지 배경과 이어지는 라이트/다크 인지 표면.
+     색 악센트는 주색 팔레트(--g-blue-*, 단일 소스)를 미세하게만 사용. */
+
+  --space-section: 6rem;
+
+  --brand: var(--ifm-color-primary);
+  --dark: #282c34;
+  --deepdark: #20232a;
+  --light: #373940;
+  --text: #1a1a1a;
+  --subtle: #6c707b;
+  --divider: #ececec;
+
+  --navbar-active-item-background: color-mix(
+    in srgb,
+    var(--ifm-color-primary) 9%,
+    transparent
+  );
+  --sidebar-active-item-background: var(--g-blue-50);
+  --docs-rating-background: #64d7ff33;
+  --key-shadow:
+    inset 0 -2px 0 0 var(--ifm-hr-border-color), inset 0 0 1px 1px #fff,
+    0 1px 2px 1px rgba(30, 35, 90, 0.3);
+
+  --doc-sidebar-width: 266px !important;
+  /* 본문 단 폭, 시안 A(승인 지점 3)는 740px. Docusaurus 기본 컬럼은 807px 였다.
+     레퍼런스 실측(진단 B-8)에서 Stripe 492, Astro 720, MDN 768, web.dev 854 였다. */
+  --doc-content-width: 740px;
+
+  --docsearch-key-background: none;
+  --docsearch-searchbox-background: var(--ifm-background-color);
+  --docsearch-modal-background: var(--ifm-background-color);
+  --docsearch-subtle-color: var(--ifm-table-border-color);
+  --docsearch-container-background: rgba(32, 35, 42, 0.6);
+  /* 검색 버튼의 단축키 표시. #969faf 는 키 배경(#f0f1f3) 위 2.36:1 로 AA 미달이었다 */
+  --docsearch-muted-color: #5f636e;
+  --docsearch-key-pressed-shadow: inset 0 2px 5px rgba(120, 122, 165, 0.11);
+  --docsearch-icon-color: var(--subtle);
+  --docsearch-secondary-text-color: var(--subtle);
+  --docsearch-hit-background: none;
+  --docsearch-hit-highlight-color: var(--brand-text);
+  --docsearch-highlight-color: white;
+  --docsearch-footer-height: 46px;
+  --docsearch-soft-primary-color: var(--sidebar-active-item-background);
+
+  /* Material/Gemini docs 타이포, Roboto(라틴) + Pretendard(한글, 셀프호스트)
+     폴백은 글리프 단위로 동작하므로 라틴은 Roboto, 한글은 Pretendard로 렌더된다 */
+  --ifm-font-family-base:
+    "Roboto", "Pretendard Variable", system-ui, -apple-system, "Segoe UI",
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --ifm-font-family-monospace:
+    "Roboto Mono", "Source Code Pro", SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  --ifm-background-color: white;
+  /* ── Material 블루 팔레트 (Google Blue, 단일 소스) ──────────────
+     POSITIONING §5·§6 업데이트로 브랜드 주색을 Google 블루로 채택.   */
+  --g-blue-50: #e8f0fe;
+  --g-blue-100: #d2e3fc;
+  --g-blue-200: #aecbfa;
+  --g-blue-300: #8ab4f8;
+  --g-blue-400: #669df6;
+  --g-blue-500: #4285f4;
+  --g-blue-600: #1a73e8;
+  --g-blue-700: #1967d2;
+  --g-blue-800: #185abc;
+  --g-blue-900: #174ea6;
+
+  /* ── 주색: 텍스트용과 채움용을 분리한다 (진단 B-6) ──────────────
+     blue-600 은 순백 위 4.51:1 로 AA 하한을 0.01 넘긴다. 틴트가 조금만
+     들어가면 4.07~4.19 로 미달하므로 텍스트는 blue-700(순백 5.37,
+     틴트 4.86~5.00)을 쓴다. 큰 면적 채움은 blue-600 을 유지한다.
+     승인 지점 3(2026-09-03)에서 "분리 유지" 로 확정. */
+  --brand-text: var(--g-blue-700);
+  --brand-fill: var(--g-blue-600);
+  --brand-fill-fg: #fff;
+
+  /* 주색 = Google 블루 #1a73e8 */
+  --ifm-color-primary: var(--g-blue-600);
+  --ifm-color-primary-dark: var(--g-blue-700);
+  --ifm-color-primary-darker: var(--g-blue-800);
+  --ifm-color-primary-darkest: var(--g-blue-900);
+  --ifm-color-primary-light: var(--g-blue-500);
+  --ifm-color-primary-lighter: var(--g-blue-400);
+  --ifm-color-primary-lightest: var(--g-blue-300);
+  --ifm-color-primary-75: rgba(26, 115, 232, 0.72);
+  /* ── 타입 스케일: 시안 A(개발자 제품 문서형) ────────────────────
+     승인 지점 3 에서 선택. 크기는 rem 이라 브라우저 글꼴 설정을 따른다(B-4).
+     제목은 굵기로 본문과 거리를 벌린다(B-3). 현행은 h1~h4 가 전부 400 이라
+     계층 신호가 크기뿐이었고, 레퍼런스 4개(Stripe 700, Astro 600,
+     web.dev·MDN 은 굵기 대신 크기)와 견주면 가장 약했다.
+     h1 만 700, 나머지 제목은 600 이다(h1 은 _surfaces.scss 에서 지정). */
+  --ifm-heading-font-weight: 600;
+  --ifm-h1-font-size: 2.125rem;
+  --ifm-h2-font-size: 1.5rem;
+  --ifm-h3-font-size: 1.1875rem;
+  --ifm-h4-font-size: 1rem;
+  --ifm-h5-font-size: 0.875rem;
+  --ifm-heading-line-height: 1.3;
+  --ifm-code-background: rgba(0, 0, 0, 0.06);
+  --ifm-font-size-base: 100%;
+  --ifm-code-font-size: 87.5%;
+  --ifm-code-padding-vertical: 0.05rem;
+  --ifm-spacing-horizontal: 16px;
+  --ifm-navbar-item-padding-horizontal: 18px;
+  --ifm-menu-link-padding-horizontal: 0;
+  --ifm-toc-padding-vertical: 6px;
+  --ifm-toc-link-color: var(--ifm-color-emphasis-700);
+  --ifm-blockquote-color: var(--ifm-font-color-base);
+  --ifm-blockquote-font-size: 0.9rem;
+  /* 반경 스케일 (B-11). 시안 A 는 6px / 10px 두 단계다 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --ifm-global-radius: var(--radius-sm);
+  --ifm-code-border-radius: var(--radius-sm);
+  --ifm-blockquote-border-radius: var(--radius-md);
+  /* --subtle(#6c707b)은 표 헤더 배경 위 4.07:1 로 미달이라 한 단계 어둡게 */
+  --ifm-table-head-color: #5f636e;
+  --ifm-link-hover-decoration: none;
+  --ifm-pre-line-height: 1.6;
+  --ifm-tabs-padding-vertical: 6px;
+  --ifm-color-warning: #ffe564;
+  --ifm-color-info: var(--brand-fill);
+  --ifm-alert-color: var(--ifm-font-color-base);
+  --ifm-pagination-nav-color-hover: var(--ifm-color-emphasis-300);
+  --ifm-navbar-sidebar-width: 100%;
+  --ifm-hr-border-color: var(--docusaurus-collapse-button-bg-hover);
+  --ifm-table-head-background: var(--ifm-color-emphasis-100);
+  --ifm-table-border-color: var(--ifm-toc-border-color);
+  --ifm-table-cell-padding: 10px;
+  --ifm-table-stripe-background: rgba(0, 0, 0, 0.02);
+  --ifm-table-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+  --ifm-alert-border-radius: 12px;
+
+  @media (min-width: 340px) {
+    --ifm-navbar-sidebar-width: 340px;
+  }
+
+  @media (max-width: 900px) {
+  }
+}
+
+body {
+  font-family: var(--ifm-font-family-base);
+}
+
+html[data-theme="light"] {
+  /* 본문 링크는 텍스트 주색(blue-700). 틴트 표면 위에서도 AA 를 유지한다(B-6) */
+  --ifm-link-color: var(--brand-text);
+  --ifm-link-hover-decoration: underline;
+}
+
+html[data-theme="dark"] {
+  --ifm-link-hover-decoration: underline;
+}

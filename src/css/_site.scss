@@ -1,0 +1,14 @@
+/* SCA Bench additions (not from Trusted OSS). */
+
+/* The Leaderboard link is an html navbar item so that it bypasses the router.
+   Docusaurus wraps html items in a .navbar__item div; the inner anchor carries
+   the regular item classes, so the wrapper must not add its own padding. */
+.navbar .navbar__item.navbar-html-item {
+  padding: 0;
+}
+
+.menu__list-item.navbar-html-item .navbar__link {
+  display: block;
+  padding: var(--ifm-menu-link-padding-vertical) var(--ifm-menu-link-padding-horizontal);
+  font-size: inherit;
+}

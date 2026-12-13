@@ -1,0 +1,73 @@
+---
+title: Rounds
+description: Measurement rounds, their fixed conditions and what changed in each.
+sidebar_position: 6
+---
+
+# Rounds
+
+Results are measured in rounds. Within a round, three things stay fixed so that every tool is scored under the same conditions:
+
+- Tool versions, pinned in `tools.lock`.
+- Vulnerability databases, frozen on one day for all vulnerability tools (the `dbSnapshot` date).
+- Ground truth, rechecked with `truth-check` before measuring.
+
+The <LeaderboardLink>leaderboard</LeaderboardLink> shows the latest round. Its run record (`results/public/run-info.json`) lists the run date, the database snapshot and the pinned tool versions, and every result keeps the version that actually ran.
+
+## Published rounds
+
+| Round | DB snapshot | Fixtures | Version rule |
+|---|---|---|---|
+| 2026-12 | 2026-12-13 | 45 | latest stable release as of the snapshot date |
+| 2026-11 | 2026-11-14 | 38 | latest stable release as of the snapshot date |
+| 2026-10 | 2026-10-14 | 31 | latest stable release as of 2026-10-15 (exception to the 14-day rule of earlier rounds) |
+
+### Tool versions
+
+| Tool | 2026-10 | 2026-11 | 2026-12 |
+|---|---|---|---|
+| syft | 1.54.1 | 1.57.1 | 1.57.2 |
+| grype | 0.120.1 | 0.121.3 | 0.122.1 |
+| trivy | 0.76.0 | 0.76.2 | 0.77.0 |
+| osv-scanner | 2.7.0 | 2.7.1 | 2.7.1 |
+| osv-scalibr | 0.5.3 | 0.5.3 | 0.5.4 |
+| cdxgen | 13.4.0 | 13.7.0 | 13.9.0 |
+| ort | 96.0.0 | 99.0.0 | 101.0.0 |
+| dependency-check | 13.0.0 | 13.0.0 | 13.0.0 |
+| bomlens | 1.13.4 | 1.15.0 | 1.15.13 |
+| scancode | 32.5.0 | 32.5.0 | 33.0.0 |
+
+## Round notes
+
+### 2026-12
+
+- grype and trivy databases built on 2026-12-12. dependency-check downloaded the full NVD data on the snapshot day.
+- Every public fixture now records its purpose, lockfile status, derivation and review, checked by a test.
+- New fixtures with complete vulnerability ground truth: maven-vuln-pinned, py-vuln-pinned and npm-vuln-transitive.
+- image-debian-backport gained 13 applicable CVEs (glibc and OpenSSL), from 69 to 82. The other complete fixtures did not change.
+- The scan target itself is no longer scored, and missing licenses are reported separately (`licenseMissing`).
+- cve-bin-tool was prepared but not measured, because its vulnerability database could not be built from NVD.
+
+### 2026-11
+
+- The version rule changed to the latest stable release as of the snapshot date.
+- grype database built on 2026-11-13, trivy on 2026-11-14. dependency-check used NVD data from the same day.
+- npm-vuln-pinned dropped one CVE after the advisory narrowed its affected range; image-debian-backport gained four.
+- New fixture go-vuln-subpackage, with ground truth made from this snapshot.
+
+### 2026-10
+
+- First public round. Tool versions were pinned in `tools.lock` for the first time.
+- grype and trivy databases built on 2026-10-13. dependency-check had no NVD API key and reused data last updated on 2026-06-28, about three and a half months older than the other tools.
+- image-debian-backport gained 23 CVEs confirmed with the Debian security tracker.
+
+Before going public, the benchmark froze two snapshots (2026-06-30 and 2026-07-03) to set up the procedure. Those runs are not on the leaderboard.
+
+## How a snapshot is renewed
+
+1. Freeze all vulnerability databases into a new directory. Older snapshots are kept for rescoring.
+2. Recheck the fixtures with complete vulnerability ground truth against the new snapshot. CVEs that newly appear are confirmed with NVD, OSV or the distribution tracker and added if they apply, and `dbSnapshot` moves to the new date.
+3. Remeasure the vulnerability axis.
+4. Record the round.
+
+After a round, a fixture audit lists for each fixture whether it meets the acceptance criteria and how scores spread across tools. A fixture on which every tool scores the same is marked as a baseline check, and its place in the next round is reviewed.

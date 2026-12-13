@@ -1,0 +1,22 @@
+/**
+ * TrustedOSS 가이드 사이트 스타일 진입 파일.
+ *
+ * 규칙 본문은 같은 디렉터리의 파샬에 있다. 파샬은 React Native 웹사이트에서
+ * 파생된 코드를 포함하므로 각 파일이 원래의 MIT 고지를 유지한다.
+ * 이 진입 파일은 분할 과정에서 새로 작성한 것이라 파생 코드가 없다.
+ */
+
+@use "shared";
+
+/* 이 파일은 진입 파일이다. 규칙은 아래 파샬에 있고, @use 순서가 곧 원본 파일의
+   순서이므로 캐스케이드가 분할 전과 같다. 순서를 바꾸지 말 것. */
+
+@use "tokens";
+@use "base";
+@use "content";
+@use "surfaces";
+@use "navbar";
+@use "search";
+@use "navigation";
+@use "chrome";
+@use "site";

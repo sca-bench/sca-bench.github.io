@@ -1,0 +1,57 @@
+SCA Bench website (sca-bench.github.io)
+Copyright SCA Bench Contributors
+
+Code in this repository is licensed under the Apache License 2.0 (LICENSE).
+Documentation (docs/ and i18n/*/docusaurus-plugin-content-docs/) is licensed
+under the Creative Commons Attribution 4.0 International license (LICENSE-docs).
+
+This product includes software derived from third-party projects, listed below
+with their original licenses.
+
+1. Trusted OSS website
+   https://github.com/trustedoss/trustedoss.github.io (website/)
+   Copyright (c) TrustedOSS Contributors
+   License: MIT
+
+   Derived parts: the style sheets in src/css/, the theme overrides in
+   src/theme/ (Badge, BoxLink, CodeBlock, DocItem/Footer, Heading,
+   Icon/ExternalLink, MDXComponents, NotFound), the client modules
+   modules/fonts.ts, modules/a11y.ts and modules/jumpToFragment.ts, and the
+   home page components in src/components/Home/ (layout, styles, the
+   useCycle hook and the glow effect). Content, names and logos were replaced.
+
+   Some of those files are in turn derived from the React Native website and
+   keep their original header:
+   Copyright (c) Meta Platforms, Inc. and affiliates. License: MIT.
+
+   MIT License
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+2. Source Code Pro (static/fonts/Source-Code-Pro-*.woff2)
+   Copyright Adobe (http://www.adobe.com/), with Reserved Font Name "Source"
+   License: SIL Open Font License 1.1 (https://openfontlicense.org)
+
+Fonts installed as npm dependencies (Roboto and Roboto Mono through
+@fontsource, Pretendard) are distributed under their own licenses (Apache-2.0
+and SIL Open Font License 1.1) as stated in their packages.
+
+The leaderboard under /leaderboard/ is generated at build time from
+https://github.com/sca-bench/sca-benchmark (Apache License 2.0) and is not
+stored in this repository.

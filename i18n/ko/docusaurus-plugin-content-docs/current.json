@@ -1,0 +1,18 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.docs.category.Benchmark": {
+    "message": "벤치마크",
+    "description": "The label for category 'Benchmark' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Participate": {
+    "message": "참여",
+    "description": "The label for category 'Participate' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Project": {
+    "message": "프로젝트",
+    "description": "The label for category 'Project' in sidebar 'docs'"
+  }
+}

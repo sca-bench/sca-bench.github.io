@@ -1,0 +1,54 @@
+{
+  "link.title.Benchmark": {
+    "message": "벤치마크",
+    "description": "The title of the footer links column with title=Benchmark in the footer"
+  },
+  "link.title.Participate": {
+    "message": "참여",
+    "description": "The title of the footer links column with title=Participate in the footer"
+  },
+  "link.title.Project": {
+    "message": "프로젝트",
+    "description": "The title of the footer links column with title=Project in the footer"
+  },
+  "link.item.label.Methodology": {
+    "message": "방법론",
+    "description": "The label of footer link with label=Methodology linking to /docs/methodology"
+  },
+  "link.item.label.Fixtures": {
+    "message": "Fixture",
+    "description": "The label of footer link with label=Fixtures linking to /docs/fixtures"
+  },
+  "link.item.label.Rounds": {
+    "message": "측정 회차",
+    "description": "The label of footer link with label=Rounds linking to /docs/rounds"
+  },
+  "link.item.label.Submit your tool": {
+    "message": "도구 제출",
+    "description": "The label of footer link with label=Submit your tool linking to /docs/submit"
+  },
+  "link.item.label.Contributing": {
+    "message": "기여 안내",
+    "description": "The label of footer link with label=Contributing linking to /docs/contributing"
+  },
+  "link.item.label.Tools and tracks": {
+    "message": "도구와 트랙",
+    "description": "The label of footer link with label=Tools and tracks linking to /docs/tools"
+  },
+  "link.item.label.About": {
+    "message": "소개",
+    "description": "The label of footer link with label=About linking to /docs/about"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "The label of footer link with label=GitHub linking to https://github.com/sca-bench"
+  },
+  "link.item.label.sca-benchmark": {
+    "message": "sca-benchmark",
+    "description": "The label of footer link with label=sca-benchmark linking to https://github.com/sca-bench/sca-benchmark"
+  },
+  "copyright": {
+    "message": "코드 Apache-2.0, 문서 CC BY 4.0. SCA Bench Contributors",
+    "description": "The footer copyright"
+  }
+}
