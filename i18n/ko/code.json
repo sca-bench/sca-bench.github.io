@@ -639,5 +639,56 @@
   "theme.tags.tagsPageTitle": {
     "message": "태그",
     "description": "The title of the tag list page"
+  },
+  "homepage.ranking.tab.components": {
+    "message": "컴포넌트"
+  },
+  "homepage.ranking.tab.licenses": {
+    "message": "라이선스"
+  },
+  "homepage.ranking.tab.vulnerabilities": {
+    "message": "취약점"
+  },
+  "homepage.ranking.metric.components": {
+    "message": "F1"
+  },
+  "homepage.ranking.metric.licenses": {
+    "message": "라이선스 일치율"
+  },
+  "homepage.ranking.metric.vulnerabilities": {
+    "message": "재현율(recall)"
+  },
+  "homepage.ranking.title": {
+    "message": "{round} 회차"
+  },
+  "homepage.ranking.titleLatest": {
+    "message": "최근 회차"
+  },
+  "homepage.ranking.scope": {
+    "message": "의존성 fixture {count}개의 평균"
+  },
+  "homepage.ranking.scope.sep": {
+    "message": ", "
+  },
+  "homepage.ranking.snapshot": {
+    "message": "취약점 DB 스냅샷 {date}"
+  },
+  "homepage.ranking.tablist": {
+    "message": "채점 축"
+  },
+  "homepage.ranking.metricLabel": {
+    "message": "지표"
+  },
+  "homepage.ranking.note": {
+    "message": "리더보드의 의존성 표와 같은 평균입니다. 도구가 받지 않는 입력의 fixture 는 0 으로 넣습니다."
+  },
+  "homepage.ranking.link": {
+    "message": "전체 리더보드"
+  },
+  "homepage.scoring.title": {
+    "message": "무엇을 채점하나요"
+  },
+  "homepage.scoring.subtitle": {
+    "message": "도구 출력을 최대 네 가지 축에서 정답 데이터와 대조합니다. 점수는 공개된 원시 출력으로 누구나 다시 계산할 수 있습니다."
   }
 }

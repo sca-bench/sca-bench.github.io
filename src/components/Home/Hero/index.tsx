@@ -8,7 +8,7 @@ import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 
 import LeaderboardLink from '@site/src/components/LeaderboardLink';
-import AxisCards from '../Features';
+import Ranking from '../Ranking';
 import styles from './styles.module.css';
 
 function Hero() {
@@ -62,7 +62,7 @@ function Hero() {
             })}
           </Link>
         </div>
-        <AxisCards />
+        <Ranking />
         <ul className={styles.meta}>
           {meta.map(item => (
             <li key={item} className={styles.metaItem}>
@@ -70,64 +70,6 @@ function Hero() {
             </li>
           ))}
         </ul>
-        <div className={styles.visual} aria-hidden="true">
-          <div className={styles.window}>
-            <div className={styles.windowBar}>
-              <i />
-              <i />
-              <i />
-              <span className={styles.windowTitle}>sca-bench/sca-benchmark</span>
-            </div>
-            <div className={styles.windowBody}>
-              <p className={styles.cmd}>
-                <span className={styles.prompt}>$</span> npx tsx runner/cli.ts
-                score
-              </p>
-              <p className={styles.muted}>
-                <Translate id="homepage.hero.terminal.progress">
-                  Rescoring preserved raw outputs against ground truth...
-                </Translate>
-              </p>
-              <p className={styles.gen}>
-                <span className={styles.check}>✓</span> results/public/scores.json
-              </p>
-              <p className={styles.gen}>
-                <span className={styles.check}>✓</span> results/public/outputs.json
-              </p>
-              <div className={styles.chips}>
-                <span>
-                  <Translate id="homepage.hero.terminal.chip.components">
-                    components
-                  </Translate>
-                </span>
-                <span>
-                  <Translate id="homepage.hero.terminal.chip.licenses">
-                    licenses
-                  </Translate>
-                </span>
-                <span>
-                  <Translate id="homepage.hero.terminal.chip.vulnerabilities">
-                    vulnerabilities
-                  </Translate>
-                </span>
-                <span>SBOM</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p className={styles.poweredBy}>
-          <Translate id="homepage.hero.poweredBy">
-            Scores come from the open benchmark code in
-          </Translate>{' '}
-          <Link
-            href="https://github.com/sca-bench/sca-benchmark"
-            className={styles.poweredByLink}>
-            sca-bench/sca-benchmark
-          </Link>
-          <Translate id="homepage.hero.poweredBy.suffix">
-            . Anyone can rerun the scoring on the published raw outputs.
-          </Translate>
-        </p>
       </div>
     </header>
   );

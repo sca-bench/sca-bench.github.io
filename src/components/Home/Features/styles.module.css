@@ -4,18 +4,11 @@
 
 .grid {
   display: grid;
-  /* 카드 4개 (A-4). navbar 의 문서 인스턴스 4개와 같은 갈래다. */
-  grid-template-columns: repeat(4, 1fr);
+  /* 채점 축 카드 4개를 2열로 둔다(채점 절의 왼쪽 단) */
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
   width: 100%;
-  margin-top: 3rem;
   text-align: left;
-}
-
-@media (max-width: 1100px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 .card {
@@ -36,7 +29,7 @@
 .card:hover,
 .card:focus-visible {
   border-color: var(--ifm-color-primary);
-  box-shadow: 0 2px 12px rgba(26, 115, 232, 0.12);
+  box-shadow: 0 2px 12px var(--brand-shadow);
   text-decoration: none;
   color: inherit;
 }
@@ -73,7 +66,7 @@
   color: var(--ifm-color-emphasis-600);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 560px) {
   .grid {
     grid-template-columns: 1fr;
   }

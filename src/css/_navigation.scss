@@ -97,13 +97,13 @@ aside[class^="theme-doc-sidebar-container"] {
     color: var(--ifm-font-color-base) !important;
   }
 
-  // active만 블루 강조 (통일 규칙보다 우선)
+  // active만 주색 강조 (통일 규칙보다 우선)
   .theme-doc-sidebar-item-link-level-1 > .menu__link--active,
   .theme-doc-sidebar-item-category-level-1
     > .menu__list-item-collapsible
     > .menu__link--active {
-    /* 활성 항목 배경(--sidebar-active-item-background)이 옅은 블루라
-       blue-600 은 4.10:1 로 AA 미달이었다. 텍스트 주색을 쓴다(B-6) */
+    /* 활성 항목 배경(--sidebar-active-item-background)이 옅은 청록(teal-50)이라
+       텍스트 주색(teal-700, 5.68:1)을 쓴다 */
     color: var(--brand-text) !important;
   }
 

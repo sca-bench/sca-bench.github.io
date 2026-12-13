@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   schedule:
     # Daily, to pick up new results in sca-bench/sca-benchmark.
@@ -14,7 +16,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # Pull requests only build and check; they never deploy.
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
@@ -52,12 +55,17 @@ jobs:
       - name: Check for private tool names
         run: sh scripts/check-private-names.sh build
 
+      - name: Check home ranking against the leaderboard
+        run: node scripts/check-home-ranking.mjs build
+
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: build
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

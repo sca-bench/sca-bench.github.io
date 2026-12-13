@@ -1,6 +1,7 @@
 #!/bin/sh
-# Builds the leaderboard bundle into static/leaderboard/ from the benchmark
-# repository. CI runs this before `yarn build`; run it locally the same way.
+# Builds the leaderboard bundle into static/leaderboard/ and the home page
+# ranking data into src/data/latest-round.json from the benchmark repository.
+# CI runs this before `yarn build`; run it locally the same way.
 #
 #   sh scripts/build-leaderboard.sh            # clone sca-bench/sca-benchmark (main)
 #   BENCH_DIR=/path/to/sca-benchmark sh scripts/build-leaderboard.sh
@@ -36,6 +37,11 @@ fi
 (cd "$SRC" && npx tsx runner/cli.ts site --deploy "$OUT" --home / --home-label "SCA Bench")
 
 test -f "$OUT/index.html" || { echo "leaderboard bundle missing index.html" >&2; exit 1; }
+
+# Home page ranking data (src/data/latest-round.json, generated, not committed).
+# The averages come from the same results/public and the same cell rule as the
+# leaderboard; scripts/check-home-ranking.mjs verifies them after the build.
+(cd "$SRC" && npx tsx "$ROOT/scripts/build-home-data.mts" "$SRC" "$ROOT/src/data/latest-round.json")
 if [ -f "$OUT/ko/index.html" ]; then
   echo "leaderboard: English and Korean pages"
 else

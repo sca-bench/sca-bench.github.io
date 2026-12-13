@@ -1,5 +1,5 @@
 /**
- * 카드 뒤에 옅은 다색 빛이 번지는 강조 효과. 한 번에 한 카드에만 .active 를 붙인다.
+ * 카드 뒤에 옅은 청록 빛이 번지는 강조 효과. 한 번에 한 카드에만 .active 를 붙인다.
  * 카드 안쪽은 ::after 가 불투명하게 덮어 빛이 바깥 가장자리에만 보인다.
  */
 
@@ -16,10 +16,10 @@
   border-radius: 20px;
   background: linear-gradient(
     120deg,
-    #4285f4,
-    #24c1e0 35%,
-    #a78bfa 70%,
-    #f9ab00
+    var(--teal-600),
+    var(--teal-400) 40%,
+    var(--teal-200) 75%,
+    var(--teal-500)
   );
   filter: blur(20px);
   opacity: 0;
