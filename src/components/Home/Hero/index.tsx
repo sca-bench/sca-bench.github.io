@@ -9,12 +9,24 @@ import Translate, {translate} from '@docusaurus/Translate';
 
 import LeaderboardLink from '@site/src/components/LeaderboardLink';
 import Ranking from '../Ranking';
+import useRoundSummary from '../useRoundSummary';
 import styles from './styles.module.css';
 
 function Hero() {
+  const s = useRoundSummary();
   const meta = [
-    translate({id: 'homepage.hero.meta.fixtures', message: '45 fixtures'}),
-    translate({id: 'homepage.hero.meta.tools', message: '10 open source tools'}),
+    ...(s
+      ? [
+          translate(
+            {id: 'homepage.hero.meta.fixtures', message: '{count} fixtures'},
+            {count: s.fixtures},
+          ),
+          translate(
+            {id: 'homepage.hero.meta.tools', message: '{count} open source tools'},
+            {count: s.tools},
+          ),
+        ]
+      : []),
     translate({id: 'homepage.hero.meta.raw', message: 'Raw outputs published'}),
     'Apache-2.0',
   ];
@@ -23,9 +35,13 @@ function Hero() {
       <div className={clsx('container', styles.container)}>
         <p className={styles.eyebrow}>
           <span className={styles.dot} aria-hidden="true" />
-          <Translate id="homepage.hero.eyebrow">
-            Open SCA benchmark, round 2026-12
-          </Translate>
+          {s?.round ? (
+            <Translate id="homepage.hero.eyebrow" values={{round: s.round}}>
+              {'Open SCA benchmark, round {round}'}
+            </Translate>
+          ) : (
+            <Translate id="homepage.hero.eyebrow.noround">Open SCA benchmark</Translate>
+          )}
         </p>
         <h1 className={styles.title}>
           <Translate id="homepage.hero.title.line1">
@@ -39,12 +55,20 @@ function Hero() {
           </span>
         </h1>
         <p className={styles.subtitle}>
-          <Translate id="homepage.hero.subtitle.content">
-            SCA Bench runs software composition analysis (SCA) tools on 45 test
-            projects and scores their output against human-curated ground truth
-            taken from what the build actually ships. Every score links to the
-            raw tool output it came from.
-          </Translate>
+          {s ? (
+            <Translate
+              id="homepage.hero.subtitle.content"
+              values={{count: s.fixtures}}>
+              {'SCA Bench runs software composition analysis (SCA) tools on {count} test projects and scores their output against human-curated ground truth taken from what the build actually ships. Every score links to the raw tool output it came from.'}
+            </Translate>
+          ) : (
+            <Translate id="homepage.hero.subtitle.nocount">
+              SCA Bench runs software composition analysis (SCA) tools on a set
+              of test projects and scores their output against human-curated
+              ground truth taken from what the build actually ships. Every score
+              links to the raw tool output it came from.
+            </Translate>
+          )}
         </p>
         <div className={styles.ctas}>
           <LeaderboardLink className="button button--primary button--lg">

@@ -102,6 +102,20 @@ for (const {id, col} of AXES) {
     .sort((a, b) => b.score - a.score || a.tool.localeCompare(b.tool));
 }
 
+// Round summary for the hero and showcase text, so their counts follow the results.
+const KINDS = ['source', 'image', 'binary', 'firmware'] as const;
+const lock = (runInfo as {toolsLock?: Record<string, string>}).toolsLock ?? {};
+const summary = {
+  fixtures: expected.length,
+  byKind: Object.fromEntries(
+    KINDS.map(k => [k, (expected as E[]).filter(e => e.input.kind === k).length]),
+  ),
+  tools: tools.length,
+  vulnComplete: (expected as {vulnComplete?: boolean}[]).filter(e => e.vulnComplete === true).length,
+  rawOutputs: readdirSync(path.join(results, 'raw')).length,
+  toolsLock: Object.fromEntries(Object.entries(lock).slice(0, 4)),
+};
+
 const data = {
   round,
   dbSnapshot: runInfo.dbSnapshot ?? null,
@@ -109,6 +123,7 @@ const data = {
   category: 'dependency',
   fixtures: deps.length,
   axes,
+  summary,
 };
 mkdirSync(path.dirname(OUT), {recursive: true});
 writeFileSync(OUT, `${JSON.stringify(data, null, 2)}\n`);
