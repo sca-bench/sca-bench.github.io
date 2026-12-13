@@ -1,13 +1,15 @@
 /**
  * Latest round summary as code cards. Card design comes from the Trusted OSS
  * showcase (MIT, see NOTICE). The previews are excerpts of files in the
- * benchmark repository at round 2026-12.
+ * benchmark repository; the counts and versions come from the latest round
+ * summary when it was generated.
  */
 
 import React from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 
+import useRoundSummary, {type RoundSummary} from '../useRoundSummary';
 import styles from './styles.module.css';
 
 const REPO = 'https://github.com/sca-bench/sca-benchmark/blob/main';
@@ -20,18 +22,21 @@ type Shot = {
   caption: string;
 };
 
-const SHOTS: Shot[] = [
+function shots(s: RoundSummary | null): Shot[] {
+  const lock = s
+    ? Object.entries(s.toolsLock)
+        .map(([k, v]) => `    "${k}": "${v}"`)
+        .join(',\n')
+    : '    "syft": "..."';
+  return [
   {
     id: 'run-info',
     href: `${REPO}/results/public/run-info.json`,
     file: 'run-info.json',
     preview: `{
-  "dbSnapshot": "2026-12-13",
+  "dbSnapshot": "${s?.dbSnapshot ?? '...'}",
   "toolsLock": {
-    "syft": "1.57.2",
-    "trivy": "0.77.0",
-    "osv-scanner": "2.7.1",
-    "cdxgen": "13.9.0", ...
+${lock}, ...
   }
 }`,
     caption: translate({
@@ -69,15 +74,15 @@ const SHOTS: Shot[] = [
 go-mod__syft.rawbom.json
 go-mod__trivy.rawbom.json
 go-mod__osv-scanner.rawbom.json
-...
-294 raw outputs, 45 fixtures`,
+...${s ? `\n${s.rawOutputs} raw outputs, ${s.fixtures} fixtures` : ''}`,
     caption: translate({
       id: 'homepage.showcase.raw.caption',
       message:
         'Raw outputs: every score on the leaderboard links back to the file it came from',
     }),
   },
-];
+  ];
+}
 
 function ShotFigure({shot}: {shot: Shot}) {
   return (
@@ -101,24 +106,41 @@ function ShotFigure({shot}: {shot: Shot}) {
 }
 
 function Showcase() {
+  const s = useRoundSummary();
   return (
     <section className={styles.showcase}>
       <div className="container">
         <header className={styles.sectionHeader}>
           <h2>
-            <Translate id="homepage.showcase.title">Latest round: 2026-12</Translate>
+            {s?.round ? (
+              <Translate id="homepage.showcase.title" values={{round: s.round}}>
+                {'Latest round: {round}'}
+              </Translate>
+            ) : (
+              <Translate id="homepage.showcase.title.noround">Latest round</Translate>
+            )}
           </h2>
-          <p>
-            <Translate id="homepage.showcase.subtitle">
-              45 fixtures (36 source, 3 container image, 4 binary, 2 firmware),
-              10 open source tools, vulnerability DB snapshot of 2026-12-13.
-              Seven fixtures have complete vulnerability ground truth, so they
-              also score vulnerability precision.
-            </Translate>
-          </p>
+          {s && (
+            <p>
+              <Translate
+                id="homepage.showcase.subtitle"
+                values={{
+                  fixtures: s.fixtures,
+                  source: s.byKind.source,
+                  image: s.byKind.image,
+                  binary: s.byKind.binary,
+                  firmware: s.byKind.firmware,
+                  tools: s.tools,
+                  snapshot: s.dbSnapshot ?? '',
+                  complete: s.vulnComplete,
+                }}>
+                {'{fixtures} fixtures ({source} source, {image} container image, {binary} binary, {firmware} firmware), {tools} open source tools, vulnerability DB snapshot of {snapshot}. {complete} fixtures have complete vulnerability ground truth, so they also score vulnerability precision.'}
+              </Translate>
+            </p>
+          )}
         </header>
         <div className={styles.grid}>
-          {SHOTS.map(shot => (
+          {shots(s).map(shot => (
             <ShotFigure key={shot.id} shot={shot} />
           ))}
         </div>

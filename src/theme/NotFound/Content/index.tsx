@@ -30,7 +30,7 @@ const KO = {
   destinations: [
     {href: '/ko/docs', title: '소개', desc: 'SCA Bench 가 무엇을 재는지'},
     {href: '/ko/docs/methodology', title: '방법론', desc: '정답 기준과 축별 고정 변수'},
-    {href: '/ko/docs/fixtures', title: 'Fixture', desc: '검증 대상 45종'},
+    {href: '/ko/docs/fixtures', title: 'Fixture', desc: '최근 회차의 검증 대상'},
     {href: '/ko/docs/submit', title: '도구 제출', desc: '리더보드에 도구를 올리는 방법'},
   ] as Destination[],
 };
@@ -58,7 +58,7 @@ function useDestinations(): Destination[] {
       title: translate({id: 'notFound.link.fixtures.title', message: 'Fixtures'}),
       desc: translate({
         id: 'notFound.link.fixtures.desc',
-        message: 'The 45 test inputs',
+        message: 'The test inputs of the latest round',
       }),
     },
     {
