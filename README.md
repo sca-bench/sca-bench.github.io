@@ -1,6 +1,6 @@
 # sca-bench.github.io
 
-Source of the SCA Bench website, https://sca-bench.github.io. SCA Bench measures the accuracy of SCA tools against human-curated ground truth from the actual build and publishes a leaderboard. The benchmark itself lives in [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark).
+Source of the SCA Bench website, https://sca-bench.github.io. SCA Bench measures the accuracy of SCA tools against ground truth derived from the actual build and publishes a leaderboard. The benchmark itself lives in [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark).
 
 The site is built with [Docusaurus](https://docusaurus.io/) 3.9.2. English is the default locale (`docs/`), Korean is under `i18n/ko/`.
 
