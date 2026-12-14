@@ -44,9 +44,16 @@ try {
 }
 
 const expectedDir = path.join(BENCH, 'expected');
+// Like runner/site.ts, leave out fixtures with no results in this round (added for the next round):
+// counted, they would score 0 for every tool.
+const measured = new Set([
+  ...(scores as {fixture: string}[]).map(s => s.fixture),
+  ...(outputs as {fixture: string}[]).map(o => o.fixture),
+]);
 const expected = readdirSync(expectedDir)
   .filter(f => f.endsWith('.json'))
-  .map(f => readJson(path.join(expectedDir, f)));
+  .map(f => readJson(path.join(expectedDir, f)))
+  .filter(e => measured.has((e as {fixture: string}).fixture));
 
 // Same as categoryOf in runner/site.ts (not exported there).
 type E = {
