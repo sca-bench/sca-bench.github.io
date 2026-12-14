@@ -7,7 +7,7 @@ slug: /
 
 # Introduction
 
-SCA Bench is a neutral benchmark for software composition analysis (SCA) tools. It runs each tool on a set of test projects called fixtures, compares the output with ground truth that people curated from the actual build, and publishes the scores as a public <LeaderboardLink>leaderboard</LeaderboardLink>.
+SCA Bench is a neutral benchmark for software composition analysis (SCA) tools. It runs each tool on a set of test projects called fixtures, compares the output with ground truth derived from the actual build, and publishes the scores as a public <LeaderboardLink>leaderboard</LeaderboardLink>.
 
 The benchmark code, the fixtures, the ground truth and every raw tool output are open source under Apache-2.0 in [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark).
 

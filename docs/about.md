@@ -6,14 +6,15 @@ sidebar_position: 10
 
 # About
 
-SCA Bench measures how accurately SCA tools describe what software actually ships, using ground truth curated from real builds, and publishes the results as an open leaderboard. The project lives in the [sca-bench](https://github.com/sca-bench) GitHub organization.
+SCA Bench measures how accurately SCA tools describe what software actually ships, using ground truth derived from real builds, and publishes the results as an open leaderboard. The project lives in the [sca-bench](https://github.com/sca-bench) GitHub organization.
 
 ## Neutrality principles
 
 The operator is a maintainer of OWASP BomLens, one of the measured tools. For that reason the principles below apply the same rules to every tool, BomLens included, and publish the raw output behind every score so that anyone can check it.
 
 - No paid rankings. Listing and submission are free, and every tool is displayed under the same rules.
-- Ground truth comes from builds and installs, never from tool output, and each ground truth file records how it was derived.
+- Ground truth comes from builds and installs, never from tool output, and each ground truth file records how it was derived and reviewed. Every fixture has been checked by an independent re-derivation that did not see the ground truth. No reviewer outside the operator has checked it yet, and disputes with evidence are welcome.
+- The operator uses the public fixtures and their published results to find and fix BomLens defects. For example, BomLens v1.15.14 (December 2026) fixes false positives and missed components first seen on seven public fixtures in round 2026-12. Other maintainers have the same files and raw outputs. Because this makes BomLens the tool most exposed to the public fixtures, each round from 2027 onward publishes the gap between BomLens's public average and its average on the private holdout fixtures.
 - Scoring axes come from public standards (such as the CISA SBOM minimum elements and the G7 minimum elements for AI SBOMs) and the published roadmap, not from the feature list of any one tool. Axes on which a maintainer's own tool does poorly are included in the same round.
 - Each round measures the public releases of each tool as they are. Fixes made after seeing results go into the next round, and no single tool is remeasured within a round.
 - Every raw output behind a score is published, along with the run record.

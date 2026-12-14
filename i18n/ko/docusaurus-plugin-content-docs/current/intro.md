@@ -7,7 +7,7 @@ slug: /
 
 # 소개
 
-SCA Bench 는 SCA(Software Composition Analysis) 도구를 위한 중립 벤치마크입니다. 검증용 프로젝트(fixture)에 도구를 실행하고, 실제 빌드 결과를 기준으로 사람이 큐레이션한 정답 데이터(ground truth)와 대조해 점수를 매긴 뒤 공개 <LeaderboardLink>리더보드</LeaderboardLink>로 게시합니다.
+SCA Bench 는 SCA(Software Composition Analysis) 도구를 위한 중립 벤치마크입니다. 검증용 프로젝트(fixture)에 도구를 실행하고, 실제 빌드 결과에서 도출한 정답 데이터(ground truth)와 대조해 점수를 매긴 뒤 공개 <LeaderboardLink>리더보드</LeaderboardLink>로 게시합니다.
 
 벤치마크 코드, fixture, 정답 데이터, 모든 도구의 원시 출력은 [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark) 에 Apache-2.0 으로 공개되어 있습니다.
 
