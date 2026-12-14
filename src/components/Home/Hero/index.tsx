@@ -59,13 +59,13 @@ function Hero() {
             <Translate
               id="homepage.hero.subtitle.content"
               values={{count: s.fixtures}}>
-              {'SCA Bench runs software composition analysis (SCA) tools on {count} test projects and scores their output against human-curated ground truth taken from what the build actually ships. Every score links to the raw tool output it came from.'}
+              {'SCA Bench runs software composition analysis (SCA) tools on {count} test projects and scores their output against ground truth taken from what the build actually ships. Every score links to the raw tool output it came from.'}
             </Translate>
           ) : (
             <Translate id="homepage.hero.subtitle.nocount">
               SCA Bench runs software composition analysis (SCA) tools on a set
-              of test projects and scores their output against human-curated
-              ground truth taken from what the build actually ships. Every score
+              of test projects and scores their output against ground truth
+              taken from what the build actually ships. Every score
               links to the raw tool output it came from.
             </Translate>
           )}

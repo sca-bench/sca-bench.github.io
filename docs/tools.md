@@ -33,7 +33,7 @@ Some tools cannot be rerun by the public, for example because they need a licens
 
 ## Private holdout fixtures
 
-To catch tools tuned to the public fixtures, the operators keep private fixtures of the same types. The same tools run on them and the results are compared with the public average; a public average well above the holdout average (0.2 or more) is flagged as a sign of overfitting. Holdout inputs, ground truth and individual scores are not published, since publishing them would remove the safeguard. Holdout checks cannot apply to vendor submissions, and such results say so.
+To catch tools tuned to the public fixtures, the operators keep private fixtures of the same types. The same tools run on them and the results are compared with the public average; a public average well above the holdout average (0.2 or more) is flagged as a sign of overfitting. From 2027, each round publishes BomLens's gap between the two averages, because the operator also uses the public fixtures to fix BomLens (see [About](./about.md)). Holdout inputs, ground truth and other individual scores are not published, since publishing them would remove the safeguard. Holdout checks cannot apply to vendor submissions, and such results say so.
 
 ## Candidates
 

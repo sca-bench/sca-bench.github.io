@@ -20,7 +20,7 @@ const Index = () => {
       description={translate({
         id: 'homepage.meta.description',
         message:
-          'A neutral benchmark that measures the accuracy of SCA tools against human-curated ground truth from the actual build, with a public leaderboard.',
+          'A neutral benchmark that measures the accuracy of SCA tools against ground truth derived from the actual build, with a public leaderboard.',
       })}
       wrapperClassName="homepage">
       <Head>
