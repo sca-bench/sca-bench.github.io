@@ -108,8 +108,8 @@ const config: Config = {
         name: 'SCA Bench',
         description:
           currentLocale === 'ko'
-            ? '사람이 큐레이션한 정답 데이터로 SCA 도구의 정확도를 측정하는 중립 벤치마크'
-            : 'A neutral benchmark that measures SCA tool accuracy against human-curated ground truth',
+            ? '실제 빌드 결과에서 도출한 정답 데이터로 SCA 도구의 정확도를 측정하는 중립 벤치마크'
+            : 'A neutral benchmark that measures SCA tool accuracy against ground truth derived from the actual build',
         inLanguage: currentLocale,
       }),
     },
