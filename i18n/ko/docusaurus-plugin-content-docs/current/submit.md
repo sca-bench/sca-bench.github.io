@@ -43,18 +43,25 @@ CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구는 �
 
 ## 자체 보고 결과
 
-라이선스 때문에 외부에서 다시 실행하기 어려운 도구는 벤더가 직접 실행할 수 있습니다. 이슈 템플릿 "도구 등재 요청"으로 시작하고 다음을 첨부합니다.
+라이선스나 계정 조건 때문에 외부에서 다시 실행하기 어려운 도구는 벤더가 회차의 공개 fixture 에 직접 실행해 원시 출력을 제출합니다. 점수는 벤치마크 코드가 계산하고, 결과는 "벤더 자체 보고, 독립 재현 안 됨" 표시와 함께 별도 등급으로 게시됩니다. 전체 규칙은 [docs/vendor-submission.ko.md](https://github.com/sca-bench/sca-benchmark/blob/main/docs/vendor-submission.ko.md)에 있습니다.
 
-1. 실행 정보: 도구 이름과 정확한 버전, 실행 일자, 실행 환경 요약(OS 와 결과에 영향을 주는 설정), 취약점 축을 제출한다면 도구의 취약점 DB 기준 일자. 벤치마크 스냅샷과의 차이는 결과와 함께 표시됩니다.
-2. fixture 별 원시 출력: 공개 fixture 전체, 또는 도구가 지원하는 입력 유형의 fixture 전체에 대한 원본 출력 파일. CycloneDX JSON 이 가장 좋습니다. 리더보드는 원시 출력을 공개하므로, 제출하면 게시에 동의한 것으로 봅니다.
-3. 재현 절차: 라이선스 보유자가 같은 버전으로 같은 결과를 얻을 수 있는 명령이나 설정.
+### 제출 순서
+
+모든 명령은 [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark) 를 받아 `npm install` 한 뒤 실행합니다.
+
+1. 현재 회차의 입력을 받습니다: `npx tsx runner/cli.ts submission prepare <inputs>`. fixture 마다 입력을 `<inputs>/<fixture>/` 에 두고(원격 소스는 받아서 sha256 을 대조하고, 이미지는 sha256 해시로 고정한 참조로 줍니다), 입력 종류, 빌드 타깃, 채점 축, 해시를 적은 `inputs.json` 을 씁니다. 목록만 필요하면 `submission inputs --out inputs.json` 을 씁니다.
+2. 도구가 지원하는 입력 종류의 모든 fixture 에 설정 하나로 도구를 실행합니다. fixture 마다 원시 출력 하나를 `<submission>/raw/<fixture>.<임의>.json` 으로 저장합니다. 형식은 CycloneDX JSON 또는 SPDX 2.x JSON 이고, 취약점은 CycloneDX 에서만 읽습니다.
+3. `npx tsx runner/cli.ts submission hash <submission>` 이 raw 마다 sha256 을 담은 `submission.json` 을 만듭니다. 나머지 필드를 채웁니다: 도구 이름, 정확한 버전, 회차, 실행일, 실행 환경, 설정, 채점 축, 지원 입력 종류, 취약점 DB 날짜(취약점 축을 낼 때), 연락처, 그리고 확인 항목 `singleConfiguration` 과 `publicationConsent`.
+4. `npx tsx runner/cli.ts submission check <submission>` 이 매니페스트와 raw 를 검사하고, 빠진 fixture 와 읽지 못한 파일을 알리고, 점수 미리보기 표를 냅니다. 아무것도 쓰지 않습니다.
+5. 이슈 템플릿 "도구 등재 요청"을 열어 제출 디렉토리(또는 링크)와 check 출력을 첨부합니다.
+
+마감은 회차의 취약점 DB 동결일로부터 30일입니다. 지원한다고 밝힌 입력 종류의 fixture 에 raw 가 없으면 0 점이며, 우리가 실행하는 도구와 같은 규칙입니다.
 
 ### 검증과 게시
 
-1. 운영자가 제출된 원시 출력을 벤치마크의 정규화와 채점 코드로 다시 채점합니다. 벤더가 점수를 계산하지 않습니다.
-2. 원시 출력을 파싱할 수 없으면 형식을 협의한 뒤 다시 제출을 요청합니다.
-3. 게시할 때 도구 이름, 버전, 실행 일자와 "자체 보고, 독립 재현 안 됨" 표시를 붙이고, 재현 가능 트랙과 다른 등급으로 둡니다.
-4. 비공개 검증 fixture 는 제출 결과에 적용할 수 없으며, 결과에 그 사실을 표시합니다.
+1. 운영자가 `submission import` 로 제출을 가져오고, 벤치마크 코드가 raw 를 다시 채점합니다. 벤더가 점수를 계산하지 않으며, check 오류가 있는 제출은 받지 않습니다.
+2. 점수, 매니페스트, 원시 출력을 게시합니다. 버전, 회차, 실행일, 설정, 취약점 DB 날짜와 각 fixture 스냅샷과의 차이를 함께 보입니다. 비공개 검증 fixture 는 적용할 수 없으며, 결과에 그 사실을 표시합니다.
+3. 자체 보고 점수는 `<tool>@self-reported` 이름으로 저장하므로 우리가 직접 실행한 도구의 결과를 대신하지 않습니다. 한 회차에서는 가장 나중의 유효한 제출이 앞 제출을 대신하고, 앞 제출은 이력으로 남습니다.
 
 ### 중립성
 
