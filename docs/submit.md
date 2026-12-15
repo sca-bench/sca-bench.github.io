@@ -43,18 +43,25 @@ Tools that do not emit CycloneDX, or that need special build preparation, need a
 
 ## Self-reported results
 
-For tools whose license makes outside reruns hard, vendors can run the tool themselves. Start with the "tool add request" issue and attach:
+For tools whose license or account terms make outside reruns hard, vendors run the tool themselves on the round's public fixtures and submit the raw outputs. The benchmark code scores them, and the result is published in a separate grade with a "Vendor self-reported, not independently reproduced" badge. The full rules are in [docs/vendor-submission.md](https://github.com/sca-bench/sca-benchmark/blob/main/docs/vendor-submission.md).
 
-1. Run information: tool name and exact version, run date, a summary of the environment (OS and any settings that affect results), and, for the vulnerability axis, the date of the tool's vulnerability database. The difference from the benchmark snapshot is shown with the result.
-2. Raw output per fixture, for all public fixtures or all fixtures of the input types the tool supports. CycloneDX JSON is preferred. Submitting raw output means agreeing to its publication, because the leaderboard publishes raw outputs.
-3. A reproduction procedure: commands or settings that let a license holder get the same result with the same version.
+### Step by step
+
+All commands run in a clone of [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark) after `npm install`.
+
+1. Get the inputs of the current round: `npx tsx runner/cli.ts submission prepare <inputs>`. It writes every fixture input to `<inputs>/<fixture>/` (remote sources are downloaded and checked against their sha256; images are given as a reference pinned by sha256 hash) and an `inputs.json` with each input's kind, build target, scored axes and hash. `submission inputs --out inputs.json` writes only the list.
+2. Run your tool with one configuration on every fixture of the input kinds it supports. Save one raw output per fixture as `<submission>/raw/<fixture>.<anything>.json`, in CycloneDX JSON or SPDX 2.x JSON. Vulnerabilities are read only from CycloneDX.
+3. `npx tsx runner/cli.ts submission hash <submission>` creates `submission.json` with the sha256 of every raw. Fill in the remaining fields: tool, exact version, round, run date, environment, settings, axes, supported input kinds, vulnerability database date (for the vulnerability axis), contact, and the two confirmations `singleConfiguration` and `publicationConsent`.
+4. `npx tsx runner/cli.ts submission check <submission>` validates the manifest and the raws, lists missing fixtures and unparseable files, and prints a preview score table. It writes nothing.
+5. Open the "tool add request" issue with the submission directory (or a link) and the check output.
+
+The deadline is 30 days after the round's vulnerability database freeze. A fixture of a declared input kind without a raw scores 0, the same rule as for the tools we run.
 
 ### Verification and publication
 
-1. The operators rescore the submitted raw outputs with the benchmark's normalization and scoring code. Vendors do not compute scores.
-2. If the raw output cannot be parsed, the format is agreed and the vendor resubmits.
-3. Published results show the tool name, version, run date and a "self-reported, not independently reproduced" badge, in a separate grade from the reproducible track.
-4. Private holdout fixtures cannot be applied to submitted results, and the result says so.
+1. The operators import the submission with `submission import`, which rescores the raws with the benchmark code. Vendors do not compute scores, and a submission with check errors is refused.
+2. The scores, the manifest and the raw outputs are published. The result shows the version, round, run date, settings and the vulnerability database date with its difference from each fixture's snapshot. Private holdout fixtures cannot be applied, and the result says so.
+3. Self-reported scores are kept under `<tool>@self-reported`, so they never replace results of a tool we run ourselves. Within a round, the latest valid submission replaces earlier ones, which are kept as history.
 
 ### Neutrality
 
