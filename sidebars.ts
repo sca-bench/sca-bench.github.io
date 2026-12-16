@@ -13,7 +13,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Participate',
       collapsed: false,
-      items: ['submit', 'contributing'],
+      items: ['evaluate', 'submit', 'contributing'],
     },
     {
       type: 'category',

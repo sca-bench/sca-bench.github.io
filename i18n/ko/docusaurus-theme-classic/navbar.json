@@ -11,6 +11,10 @@
     "message": "방법론",
     "description": "Navbar item with label Methodology"
   },
+  "item.label.Evaluate your tool": {
+    "message": "내 도구 평가하기",
+    "description": "Navbar item with label Evaluate your tool"
+  },
   "item.label.Submit your tool": {
     "message": "도구 제출",
     "description": "Navbar item with label Submit your tool"
