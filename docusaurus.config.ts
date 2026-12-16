@@ -197,6 +197,11 @@ const config: Config = {
           position: 'left',
         },
         {
+          to: '/docs/evaluate',
+          label: 'Evaluate your tool',
+          position: 'left',
+        },
+        {
           to: '/docs/submit',
           label: 'Submit your tool',
           position: 'left',
@@ -228,6 +233,7 @@ const config: Config = {
         {
           title: 'Participate',
           items: [
+            {label: 'Evaluate your tool', to: '/docs/evaluate'},
             {label: 'Submit your tool', to: '/docs/submit'},
             {label: 'Contributing', to: '/docs/contributing'},
             {label: 'Tools and tracks', to: '/docs/tools'},

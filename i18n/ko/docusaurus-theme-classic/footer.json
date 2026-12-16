@@ -23,6 +23,10 @@
     "message": "측정 회차",
     "description": "The label of footer link with label=Rounds linking to /docs/rounds"
   },
+  "link.item.label.Evaluate your tool": {
+    "message": "내 도구 평가하기",
+    "description": "The label of footer link with label=Evaluate your tool linking to /docs/evaluate"
+  },
   "link.item.label.Submit your tool": {
     "message": "도구 제출",
     "description": "The label of footer link with label=Submit your tool linking to /docs/submit"
