@@ -1,9 +1,9 @@
 {
   "homepage.meta.title": {
-    "message": "SCA Bench: 정답 데이터로 재는 SCA 도구 벤치마크"
+    "message": "SCA Bench: 정답 데이터로 재는 소프트웨어 구성 분석(SCA) 도구 벤치마크"
   },
   "homepage.meta.description": {
-    "message": "실제 빌드 결과에서 도출한 정답 데이터로 SCA 도구의 정확도를 측정하고 공개 리더보드로 게시하는 중립 벤치마크입니다."
+    "message": "실제 빌드 결과에서 도출한 정답 데이터로 소프트웨어 구성 분석(SCA, Software Composition Analysis) 도구의 정확도를 측정하고 공개 리더보드로 게시하는 중립 벤치마크입니다."
   },
   "theme.heading.copyLink": {
     "message": "링크 복사"
@@ -36,7 +36,7 @@
     "message": "CISA 2026 최소 요소 충족률과 VEX 도달성 판정을 봅니다."
   },
   "homepage.axis.navLabel": {
-    "message": "채점 축"
+    "message": "평가 항목"
   },
   "homepage.finalcta.title": {
     "message": "도구를 리더보드에 올리세요"
@@ -108,7 +108,7 @@
     "message": "fixture 설계"
   },
   "homepage.round.s1.desc": {
-    "message": "도구가 갈리는 입력을 고르고, 축마다 변수 하나만 남깁니다."
+    "message": "도구 결과가 갈리는 입력을 고르고, 평가 항목마다 변수 하나만 남깁니다."
   },
   "homepage.round.s2.title": {
     "message": "정답 도출"
@@ -258,7 +258,7 @@
     "message": "fixture 마다 고정한 컨테이너에서 실제로 빌드하거나 설치해 도출한 정답과, 누구나 다시 돌릴 수 있는 도출 스크립트가 있습니다."
   },
   "homepage.why.approach.point1": {
-    "message": "축마다 변수를 하나만 남겨 점수 차이의 원인을 하나로 좁힙니다"
+    "message": "평가 항목마다 변수를 하나만 남겨 점수 차이의 원인을 하나로 좁힙니다"
   },
   "homepage.why.approach.point2": {
     "message": "회차마다 도구 버전과 취약점 DB 를 동결합니다"
@@ -291,7 +291,7 @@
     "message": "방법론"
   },
   "notFound.link.methodology.desc": {
-    "message": "정답 기준과 축별 고정 변수"
+    "message": "정답 기준과 평가 항목별 고정 변수"
   },
   "notFound.link.fixtures.title": {
     "message": "Fixture"
@@ -674,7 +674,7 @@
     "message": "취약점 DB 스냅샷 {date}"
   },
   "homepage.ranking.tablist": {
-    "message": "채점 축"
+    "message": "평가 항목"
   },
   "homepage.ranking.metricLabel": {
     "message": "지표"
@@ -689,7 +689,7 @@
     "message": "무엇을 채점하나요"
   },
   "homepage.scoring.subtitle": {
-    "message": "도구 출력을 최대 네 가지 축에서 정답 데이터와 대조합니다. 점수는 공개된 원시 출력으로 누구나 다시 계산할 수 있습니다."
+    "message": "도구 출력을 최대 네 가지 평가 항목에서 정답 데이터와 대조합니다. 점수는 공개된 원시 출력으로 누구나 다시 계산할 수 있습니다."
   },
   "homepage.hero.eyebrow.noround": {
     "message": "공개 SCA 벤치마크"

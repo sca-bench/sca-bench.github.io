@@ -14,7 +14,7 @@ sidebar_position: 8
 
 ## fixture 제안
 
-fixture 제안을 환영합니다. 특히 도구가 갈릴 만한 입력이 좋습니다. fixture 는 `fixtures/<이름>/` 에 두고 정답은 `expected/<이름>.json` 에 씁니다. lockfile 을 넣을지는 겨냥하는 축에 따라 정합니다([방법론](./methodology.md) 참고). 새 fixture 에는 다음이 필요합니다.
+fixture 제안을 환영합니다. 특히 도구가 갈릴 만한 입력이 좋습니다. fixture 는 `fixtures/<이름>/` 에 두고 정답은 `expected/<이름>.json` 에 씁니다. lockfile 을 넣을지는 겨냥하는 평가 항목에 따라 정합니다([방법론](./methodology.md) 참고). 새 fixture 에는 다음이 필요합니다.
 
 - 정답의 `purpose`, `lockfile`, `derivation`, `review` 필드.
 - 고정 컨테이너에서 사본을 빌드하거나 설치해 배포물 구성을 내는 도출 스크립트(`truth/<fixture>/derive.sh`).

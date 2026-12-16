@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="1000" height="350" role="img" aria-label="How a round runs, from the test plan to publication">
+<title>How a round runs, from the test plan to publication</title>
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+  .bg { fill: #f6f8fa; }
+  .box { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.5; }
+  .key { fill: #ddf4ff; stroke: #54aeff; stroke-width: 1.5; }
+  .truth { fill: #fff8c5; stroke: #d4a72c; stroke-width: 1.5; }
+  .side { fill: #ffffff; stroke: #8c959f; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .t { font-size: 17px; font-weight: 600; fill: #1f2328; }
+  .s { font-size: 14px; fill: #424a53; }
+  .h { font-size: 12px; font-weight: 600; fill: #6e7781; letter-spacing: .02em; }
+  .n { font-size: 13px; font-weight: 700; fill: #ffffff; }
+  .dot { fill: #0969da; }
+  .lbl { font-size: 13px; fill: #57606a; }
+  .xs { font-size: 10.5px; fill: #424a53; }
+  .arrow { stroke: #57606a; stroke-width: 1.8; fill: none; marker-end: url(#a); }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<rect class="bg" x="0" y="0" width="1000" height="350" rx="14"/>
+<rect class="box" x="16" y="26" width="150" height="150" rx="10"/>
+<circle class="dot" cx="91.0" cy="46" r="11"/>
+<text class="n" x="91.0" y="51" text-anchor="middle">1</text>
+<text class="t" x="91.0" y="82" text-anchor="middle">Test plan</text>
+<text class="s" x="91.0" y="106" text-anchor="middle">fixtures, versions,</text>
+<text class="s" x="91.0" y="125" text-anchor="middle">DB date and holdout</text>
+<text class="s" x="91.0" y="144" text-anchor="middle">hashes, as an issue</text>
+<path class="arrow" d="M167,101.0 L176,101.0"/>
+<rect class="box" x="178" y="26" width="150" height="150" rx="10"/>
+<circle class="dot" cx="253.0" cy="46" r="11"/>
+<text class="n" x="253.0" y="51" text-anchor="middle">2</text>
+<text class="t" x="253.0" y="82" text-anchor="middle">Notify</text>
+<text class="s" x="253.0" y="106" text-anchor="middle">every tool's</text>
+<text class="s" x="253.0" y="125" text-anchor="middle">maintainers get the</text>
+<text class="s" x="253.0" y="144" text-anchor="middle">same plan</text>
+<path class="arrow" d="M329,101.0 L338,101.0"/>
+<rect class="key" x="340" y="26" width="150" height="150" rx="10"/>
+<circle class="dot" cx="415.0" cy="46" r="11"/>
+<text class="n" x="415.0" y="51" text-anchor="middle">3</text>
+<text class="t" x="415.0" y="82" text-anchor="middle">Measure</text>
+<text class="s" x="415.0" y="106" text-anchor="middle">DBs frozen, then 10</text>
+<text class="s" x="415.0" y="125" text-anchor="middle">tools on the standard</text>
+<text class="s" x="415.0" y="144" text-anchor="middle">GitHub runner</text>
+<path class="arrow" d="M491,101.0 L500,101.0"/>
+<rect class="key" x="502" y="26" width="150" height="150" rx="10"/>
+<circle class="dot" cx="577.0" cy="46" r="11"/>
+<text class="n" x="577.0" y="51" text-anchor="middle">4</text>
+<text class="t" x="577.0" y="82" text-anchor="middle">Gate</text>
+<text class="s" x="577.0" y="106" text-anchor="middle">empty or dropped</text>
+<text class="s" x="577.0" y="125" text-anchor="middle">cells need a</text>
+<text class="s" x="577.0" y="144" text-anchor="middle">recorded decision</text>
+<path class="arrow" d="M653,101.0 L662,101.0"/>
+<rect class="box" x="664" y="26" width="150" height="150" rx="10"/>
+<circle class="dot" cx="739.0" cy="46" r="11"/>
+<text class="n" x="739.0" y="51" text-anchor="middle">5</text>
+<text class="t" x="739.0" y="82" text-anchor="middle">Review</text>
+<text class="s" x="739.0" y="106" text-anchor="middle">14 days for</text>
+<text class="s" x="739.0" y="125" text-anchor="middle">maintainers and</text>
+<text class="s" x="739.0" y="144" text-anchor="middle">external reviewers</text>
+<path class="arrow" d="M815,101.0 L824,101.0"/>
+<rect class="box" x="826" y="26" width="150" height="150" rx="10"/>
+<circle class="dot" cx="901.0" cy="46" r="11"/>
+<text class="n" x="901.0" y="51" text-anchor="middle">6</text>
+<text class="t" x="901.0" y="82" text-anchor="middle">Publish</text>
+<text class="s" x="901.0" y="106" text-anchor="middle">leaderboard, raw</text>
+<text class="s" x="901.0" y="125" text-anchor="middle">outputs, comments</text>
+<text class="s" x="901.0" y="144" text-anchor="middle">and how handled</text>
+<text class="lbl" x="500.0" y="206" text-anchor="middle">Same pinned environment in every round: tool versions, JDK, SDK images, dependency caches</text>
+<rect class="side" x="16" y="232" width="968" height="72" rx="10"/>
+<text class="s" x="500.0" y="262" text-anchor="middle">Private validation fixtures: the same tools also run on fixtures kept private, and their average</text>
+<text class="s" x="500.0" y="282" text-anchor="middle">is compared with the public fixtures to catch tools tuned to the public set.</text>
+</svg>

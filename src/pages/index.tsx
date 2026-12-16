@@ -13,14 +13,14 @@ import Home from '../components/Home';
 const Index = () => {
   const title = translate({
     id: 'homepage.meta.title',
-    message: 'SCA Bench: a ground-truth benchmark for SCA tools',
+    message: 'SCA Bench: a ground-truth benchmark for Software Composition Analysis (SCA) tools',
   });
   return (
     <Layout
       description={translate({
         id: 'homepage.meta.description',
         message:
-          'A neutral benchmark that measures the accuracy of SCA tools against ground truth derived from the actual build, with a public leaderboard.',
+          'A neutral benchmark that measures the accuracy of Software Composition Analysis (SCA) tools against ground truth derived from the actual build, with a public leaderboard.',
       })}
       wrapperClassName="homepage">
       <Head>

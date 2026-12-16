@@ -29,7 +29,7 @@ const KO = {
   requested: '찾지 못한 주소',
   destinations: [
     {href: '/ko/docs', title: '소개', desc: 'SCA Bench 가 무엇을 재는지'},
-    {href: '/ko/docs/methodology', title: '방법론', desc: '정답 기준과 축별 고정 변수'},
+    {href: '/ko/docs/methodology', title: '방법론', desc: '정답 기준과 평가 항목별 고정 변수'},
     {href: '/ko/docs/fixtures', title: 'Fixture', desc: '최근 회차의 검증 대상'},
     {href: '/ko/docs/submit', title: '도구 제출', desc: '리더보드에 도구를 올리는 방법'},
   ] as Destination[],

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="1000" height="350" role="img" aria-label="회차 절차: 시험 계획 공개부터 게시까지">
+<title>회차 절차: 시험 계획 공개부터 게시까지</title>
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+  .bg { fill: #f6f8fa; }
+  .box { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.5; }
+  .key { fill: #ddf4ff; stroke: #54aeff; stroke-width: 1.5; }
+  .truth { fill: #fff8c5; stroke: #d4a72c; stroke-width: 1.5; }
+  .side { fill: #ffffff; stroke: #8c959f; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .t { font-size: 17px; font-weight: 600; fill: #1f2328; }
+  .s { font-size: 14px; fill: #424a53; }
+  .h { font-size: 12px; font-weight: 600; fill: #6e7781; letter-spacing: .02em; }
+  .n { font-size: 13px; font-weight: 700; fill: #ffffff; }
+  .dot { fill: #0969da; }
+  .lbl { font-size: 13px; fill: #57606a; }
+  .xs { font-size: 10.5px; fill: #424a53; }
+  .arrow { stroke: #57606a; stroke-width: 1.8; fill: none; marker-end: url(#a); }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<rect class="bg" x="0" y="0" width="1000" height="350" rx="14"/>
+<rect class="box" x="16" y="26" width="150" height="150" rx="10"/>
+<circle class="dot" cx="91.0" cy="46" r="11"/>
+<text class="n" x="91.0" y="51" text-anchor="middle">1</text>
+<text class="t" x="91.0" y="82" text-anchor="middle">시험 계획 공개</text>
+<text class="s" x="91.0" y="106" text-anchor="middle">fixture, 도구 버전,</text>
+<text class="s" x="91.0" y="125" text-anchor="middle">DB 동결일, 비공개 검증</text>
+<text class="s" x="91.0" y="144" text-anchor="middle">해시를 이슈로 공개</text>
+<path class="arrow" d="M167,101.0 L176,101.0"/>
+<rect class="box" x="178" y="26" width="150" height="150" rx="10"/>
+<circle class="dot" cx="253.0" cy="46" r="11"/>
+<text class="n" x="253.0" y="51" text-anchor="middle">2</text>
+<text class="t" x="253.0" y="82" text-anchor="middle">메인테이너 통지</text>
+<text class="s" x="253.0" y="106" text-anchor="middle">측정하는 모든 도구의</text>
+<text class="s" x="253.0" y="125" text-anchor="middle">메인테이너에게</text>
+<text class="s" x="253.0" y="144" text-anchor="middle">같은 계획을 통지</text>
+<path class="arrow" d="M329,101.0 L338,101.0"/>
+<rect class="key" x="340" y="26" width="150" height="150" rx="10"/>
+<circle class="dot" cx="415.0" cy="46" r="11"/>
+<text class="n" x="415.0" y="51" text-anchor="middle">3</text>
+<text class="t" x="415.0" y="82" text-anchor="middle">측정</text>
+<text class="s" x="415.0" y="106" text-anchor="middle">DB 를 동결하고</text>
+<text class="s" x="415.0" y="125" text-anchor="middle">표준 GitHub 러너에서</text>
+<text class="s" x="415.0" y="144" text-anchor="middle">도구 10종 실행</text>
+<path class="arrow" d="M491,101.0 L500,101.0"/>
+<rect class="key" x="502" y="26" width="150" height="150" rx="10"/>
+<circle class="dot" cx="577.0" cy="46" r="11"/>
+<text class="n" x="577.0" y="51" text-anchor="middle">4</text>
+<text class="t" x="577.0" y="82" text-anchor="middle">게시 전 점검</text>
+<text class="s" x="577.0" y="106" text-anchor="middle">비거나 급감한 칸은</text>
+<text class="s" x="577.0" y="125" text-anchor="middle">판정을 기록해야</text>
+<text class="s" x="577.0" y="144" text-anchor="middle">다음 단계로</text>
+<path class="arrow" d="M653,101.0 L662,101.0"/>
+<rect class="box" x="664" y="26" width="150" height="150" rx="10"/>
+<circle class="dot" cx="739.0" cy="46" r="11"/>
+<text class="n" x="739.0" y="51" text-anchor="middle">5</text>
+<text class="t" x="739.0" y="82" text-anchor="middle">검토</text>
+<text class="s" x="739.0" y="106" text-anchor="middle">메인테이너와</text>
+<text class="s" x="739.0" y="125" text-anchor="middle">외부 검토자에게</text>
+<text class="s" x="739.0" y="144" text-anchor="middle">14일</text>
+<path class="arrow" d="M815,101.0 L824,101.0"/>
+<rect class="box" x="826" y="26" width="150" height="150" rx="10"/>
+<circle class="dot" cx="901.0" cy="46" r="11"/>
+<text class="n" x="901.0" y="51" text-anchor="middle">6</text>
+<text class="t" x="901.0" y="82" text-anchor="middle">게시</text>
+<text class="s" x="901.0" y="106" text-anchor="middle">리더보드, 원시 출력,</text>
+<text class="s" x="901.0" y="125" text-anchor="middle">받은 의견과</text>
+<text class="s" x="901.0" y="144" text-anchor="middle">처리 결과</text>
+<text class="lbl" x="500.0" y="206" text-anchor="middle">회차마다 같은 고정 환경: 도구 버전, JDK, SDK 이미지, 의존성 캐시</text>
+<rect class="side" x="16" y="232" width="968" height="72" rx="10"/>
+<text class="s" x="500.0" y="262" text-anchor="middle">비공개 검증 fixture: 같은 도구를 공개하지 않은 fixture 에도 실행해 공개 fixture 평균과</text>
+<text class="s" x="500.0" y="282" text-anchor="middle">비교한다. 공개 fixture 에만 맞춘 도구를 가려낸다.</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" width="1000" height="410" role="img" aria-label="Evaluation items: what each one fixes, what it compares and how it is scored">
+<title>Evaluation items: what each one fixes, what it compares and how it is scored</title>
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+  .bg { fill: #f6f8fa; }
+  .box { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.5; }
+  .key { fill: #ddf4ff; stroke: #54aeff; stroke-width: 1.5; }
+  .truth { fill: #fff8c5; stroke: #d4a72c; stroke-width: 1.5; }
+  .side { fill: #ffffff; stroke: #8c959f; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .t { font-size: 17px; font-weight: 600; fill: #1f2328; }
+  .s { font-size: 14px; fill: #424a53; }
+  .h { font-size: 12px; font-weight: 600; fill: #6e7781; letter-spacing: .02em; }
+  .n { font-size: 13px; font-weight: 700; fill: #ffffff; }
+  .dot { fill: #0969da; }
+  .lbl { font-size: 13px; fill: #57606a; }
+  .xs { font-size: 10.5px; fill: #424a53; }
+  .arrow { stroke: #57606a; stroke-width: 1.8; fill: none; marker-end: url(#a); }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<rect class="bg" x="0" y="0" width="1000" height="410" rx="14"/>
+<rect class="box" x="16" y="20" width="232" height="330" rx="10"/>
+<rect class="key" x="16" y="20" width="232" height="46" rx="10"/>
+<text class="t" x="132.0" y="50" text-anchor="middle">Components</text>
+<text class="h" x="34" y="96" text-anchor="start">FIXED</text>
+<text class="s" x="34" y="118" text-anchor="start">Input pinned and built</text>
+<text class="s" x="34" y="137" text-anchor="start">for one target</text>
+<text class="h" x="34" y="184" text-anchor="start">COMPARED</text>
+<text class="s" x="34" y="206" text-anchor="start">Package identity</text>
+<text class="s" x="34" y="225" text-anchor="start">(purl name and version)</text>
+<text class="h" x="34" y="272" text-anchor="start">METRICS</text>
+<text class="s" x="34" y="294" text-anchor="start">precision, recall, F1</text>
+<rect class="box" x="260" y="20" width="232" height="330" rx="10"/>
+<rect class="key" x="260" y="20" width="232" height="46" rx="10"/>
+<text class="t" x="376.0" y="50" text-anchor="middle">Licenses</text>
+<text class="h" x="278" y="96" text-anchor="start">FIXED</text>
+<text class="s" x="278" y="118" text-anchor="start">The components the</text>
+<text class="s" x="278" y="137" text-anchor="start">tool found</text>
+<text class="h" x="278" y="184" text-anchor="start">COMPARED</text>
+<text class="s" x="278" y="206" text-anchor="start">License by family</text>
+<text class="s" x="278" y="225" text-anchor="start">(SPDX identifiers)</text>
+<text class="h" x="278" y="272" text-anchor="start">METRICS</text>
+<text class="s" x="278" y="294" text-anchor="start">match rate,</text>
+<text class="s" x="278" y="313" text-anchor="start">missing count</text>
+<rect class="box" x="504" y="20" width="232" height="330" rx="10"/>
+<rect class="key" x="504" y="20" width="232" height="46" rx="10"/>
+<text class="t" x="620.0" y="50" text-anchor="middle">Vulnerabilities</text>
+<text class="h" x="522" y="96" text-anchor="start">FIXED</text>
+<text class="s" x="522" y="118" text-anchor="start">Vulnerable versions and</text>
+<text class="s" x="522" y="137" text-anchor="start">one-day DB snapshot</text>
+<text class="h" x="522" y="184" text-anchor="start">COMPARED</text>
+<text class="s" x="522" y="206" text-anchor="start">CVE identifiers</text>
+<text class="s" x="522" y="225" text-anchor="start">and their aliases</text>
+<text class="h" x="522" y="272" text-anchor="start">METRICS</text>
+<text class="s" x="522" y="294" text-anchor="start">recall, precision (complete</text>
+<text class="s" x="522" y="313" text-anchor="start">truth only), remediation</text>
+<rect class="box" x="748" y="20" width="232" height="330" rx="10"/>
+<rect class="key" x="748" y="20" width="232" height="46" rx="10"/>
+<text class="t" x="864.0" y="50" text-anchor="middle">Reachability</text>
+<text class="h" x="766" y="96" text-anchor="start">FIXED</text>
+<text class="s" x="766" y="118" text-anchor="start">Same module, called</text>
+<text class="s" x="766" y="137" text-anchor="start">and not called</text>
+<text class="h" x="766" y="184" text-anchor="start">COMPARED</text>
+<text class="s" x="766" y="206" text-anchor="start">VEX verdict per CVE</text>
+<text class="s" x="766" y="225" text-anchor="start">(affected or not)</text>
+<text class="h" x="766" y="272" text-anchor="start">METRICS</text>
+<text class="s" x="766" y="294" text-anchor="start">called kept,</text>
+<text class="s" x="766" y="313" text-anchor="start">uncalled filtered</text>
+<text class="lbl" x="500.0" y="382" text-anchor="middle">SBOM quality (CISA 2026 minimum elements) has its own table and is not part of the overall score.</text>
+</svg>

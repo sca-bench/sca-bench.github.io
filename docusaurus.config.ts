@@ -56,7 +56,7 @@ const config: Config = {
   },
 
   title: 'SCA Bench',
-  tagline: 'A neutral, ground-truth benchmark for SCA tools',
+  tagline: 'A neutral, ground-truth benchmark for Software Composition Analysis (SCA) tools',
   organizationName: 'sca-bench',
   projectName: 'sca-bench.github.io',
   url: 'https://sca-bench.github.io',
