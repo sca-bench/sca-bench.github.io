@@ -27,7 +27,7 @@ sidebar_position: 7
 |---|---|
 | `tool` | 도구 이름(소문자, `[a-z0-9._-]`). 리더보드 표기와 원시 출력 파일 이름에 씁니다 |
 | `kinds` | 지원하는 입력 종류: `source`, `image`, `binary`, `firmware`, `sbom` |
-| `produces` | 채점 축(생략하면 `component`, `license`). SBOM 생성 도구는 취약점 축에서 채점하지 않습니다 |
+| `produces` | 평가 항목(생략하면 `component`, `license`). SBOM 생성 도구는 취약점 평가 항목에서 채점하지 않습니다 |
 | `install` | 설치 명령. PR 미리보기 CI 가 Ubuntu 러너에 설치할 때만 씁니다 |
 | `cmd` | 실행 명령. 첫 토큰이 실행 파일이고, `{src}` 는 스캔 대상 경로, `{out}` 은 출력 파일 경로입니다 |
 | `cmdByKind` | (선택) 입력 종류별 명령. 없으면 `cmd` 를 씁니다 |
@@ -36,7 +36,7 @@ sidebar_position: 7
 진행 순서는 다음과 같습니다.
 
 1. 항목을 추가한 PR 을 엽니다.
-2. CI 가 도구를 설치해 모든 fixture 에 실행하고, 점수를 잡 요약에 표로 보여 줍니다. 이 값은 참고치이며 취약점 축에는 동결 DB 가 적용되지 않습니다.
+2. CI 가 도구를 설치해 모든 fixture 에 실행하고, 점수를 잡 요약에 표로 보여 줍니다. 이 값은 참고치이며 취약점 평가 항목에는 동결 DB 가 적용되지 않습니다.
 3. 병합되면 운영자가 다음 공식 실행에 도구를 포함하고, 재현 가능 등급으로 리더보드에 올라갑니다.
 
 CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구는 전용 어댑터가 필요합니다. `adapters/<도구>.ts` 에 `Adapter` 를 구현하고 `runner/registry.ts` 에 등록합니다.
@@ -49,9 +49,9 @@ CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구는 �
 
 모든 명령은 [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark) 를 받아 `npm install` 한 뒤 실행합니다.
 
-1. 현재 회차의 입력을 받습니다: `npx tsx runner/cli.ts submission prepare <inputs>`. fixture 마다 입력을 `<inputs>/<fixture>/` 에 두고(원격 소스는 받아서 sha256 을 대조하고, 이미지는 sha256 해시로 고정한 참조로 줍니다), 입력 종류, 빌드 타깃, 채점 축, 해시를 적은 `inputs.json` 을 씁니다. 목록만 필요하면 `submission inputs --out inputs.json` 을 씁니다.
+1. 현재 회차의 입력을 받습니다: `npx tsx runner/cli.ts submission prepare <inputs>`. fixture 마다 입력을 `<inputs>/<fixture>/` 에 두고(원격 소스는 받아서 sha256 을 대조하고, 이미지는 sha256 해시로 고정한 참조로 줍니다), 입력 종류, 빌드 타깃, 평가 항목, 해시를 적은 `inputs.json` 을 씁니다. 목록만 필요하면 `submission inputs --out inputs.json` 을 씁니다.
 2. 도구가 지원하는 입력 종류의 모든 fixture 에 설정 하나로 도구를 실행합니다. fixture 마다 원시 출력 하나를 `<submission>/raw/<fixture>.<임의>.json` 으로 저장합니다. 형식은 CycloneDX JSON 또는 SPDX 2.x JSON 이고, 취약점은 CycloneDX 에서만 읽습니다.
-3. `npx tsx runner/cli.ts submission hash <submission>` 이 raw 마다 sha256 을 담은 `submission.json` 을 만듭니다. 나머지 필드를 채웁니다: 도구 이름, 정확한 버전, 회차, 실행일, 실행 환경, 설정, 채점 축, 지원 입력 종류, 취약점 DB 날짜(취약점 축을 낼 때), 연락처, 그리고 확인 항목 `singleConfiguration` 과 `publicationConsent`.
+3. `npx tsx runner/cli.ts submission hash <submission>` 이 raw 마다 sha256 을 담은 `submission.json` 을 만듭니다. 나머지 필드를 채웁니다: 도구 이름, 정확한 버전, 회차, 실행일, 실행 환경, 설정, 평가 항목, 지원 입력 종류, 취약점 DB 날짜(취약점 평가 항목을 낼 때), 연락처, 그리고 확인 항목 `singleConfiguration` 과 `publicationConsent`.
 4. `npx tsx runner/cli.ts submission check <submission>` 이 매니페스트와 raw 를 검사하고, 빠진 fixture 와 읽지 못한 파일을 알리고, 점수 미리보기 표를 냅니다. 아무것도 쓰지 않습니다.
 5. 이슈 템플릿 "도구 등재 요청"을 열어 제출 디렉토리(또는 링크)와 check 출력을 첨부합니다.
 

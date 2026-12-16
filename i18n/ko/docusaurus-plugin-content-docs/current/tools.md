@@ -10,7 +10,7 @@ sidebar_position: 5
 
 공개 리더보드에는 누구나 같은 버전으로 다시 실행해 같은 결과를 얻을 수 있는 도구만 싣습니다. 모두 오픈소스이고, `tools.lock` 에 고정한 버전으로 설치합니다.
 
-| 도구 | 역할 | 채점 축 |
+| 도구 | 역할 | 평가 항목 |
 |---|---|---|
 | [syft](https://github.com/anchore/syft) | SBOM 생성 | 컴포넌트, 라이선스 |
 | [cdxgen](https://github.com/CycloneDX/cdxgen) | SBOM 생성, 빌드 해석 가능 | 컴포넌트, 라이선스 |
@@ -23,7 +23,7 @@ sidebar_position: 5
 | [scancode](https://github.com/aboutcode-org/scancode-toolkit) | 파일 단위 라이선스 검출 | 파일 라이선스 |
 | [ort](https://github.com/oss-review-toolkit/ort) | 호스트 빌드 도구로 의존성 분석 | 컴포넌트, 라이선스 |
 
-SBOM 생성 도구는 취약점 축에서 채점하지 않습니다. 빌드를 실행하는 도구는 해당 생태계의 빌드 도구와 런타임이 필요하며, 도구가 처리하지 못한 fixture 는 결과를 숨기지 않고 오류로 표시합니다.
+SBOM 생성 도구는 취약점 평가 항목에서 채점하지 않습니다. 빌드를 실행하는 도구는 해당 생태계의 빌드 도구와 런타임이 필요하며, 도구가 처리하지 못한 fixture 는 결과를 숨기지 않고 오류로 표시합니다.
 
 도구는 공개 릴리스 그대로 실행합니다. 회차 결과를 보고 고친 개선분은 다음 회차에 반영하며, 회차 안에서 한 도구만 다시 재지 않습니다.
 

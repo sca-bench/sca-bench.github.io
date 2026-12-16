@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 572" width="1000" height="572" role="img" aria-label="도구가 실행되는 곳: 표준 GitHub 러너의 워크플로, 도구마다 새 러너 하나">
+<title>도구가 실행되는 곳: 표준 GitHub 러너의 워크플로, 도구마다 새 러너 하나</title>
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+  .bg { fill: #f6f8fa; }
+  .box { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.5; }
+  .key { fill: #ddf4ff; stroke: #54aeff; stroke-width: 1.5; }
+  .truth { fill: #fff8c5; stroke: #d4a72c; stroke-width: 1.5; }
+  .side { fill: #ffffff; stroke: #8c959f; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .t { font-size: 17px; font-weight: 600; fill: #1f2328; }
+  .s { font-size: 14px; fill: #424a53; }
+  .h { font-size: 12px; font-weight: 600; fill: #6e7781; letter-spacing: .02em; }
+  .n { font-size: 13px; font-weight: 700; fill: #ffffff; }
+  .dot { fill: #0969da; }
+  .lbl { font-size: 13px; fill: #57606a; }
+  .xs { font-size: 10.5px; fill: #424a53; }
+  .arrow { stroke: #57606a; stroke-width: 1.8; fill: none; marker-end: url(#a); }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<rect class="bg" x="0" y="0" width="1000" height="572" rx="14"/>
+<rect class="side" x="16" y="16" width="968" height="372" rx="12"/>
+<text class="t" x="36" y="46" text-anchor="start">GitHub Actions: 표준 러너(ubuntu-latest, linux/amd64)에서 도는 measure 워크플로</text>
+<rect class="box" x="36" y="78" width="190" height="140" rx="10"/>
+<text class="t" x="131.0" y="108" text-anchor="middle">1. DB 동결</text>
+<text class="s" x="131.0" y="132" text-anchor="middle">한 작업이 취약점 DB</text>
+<text class="s" x="131.0" y="151" text-anchor="middle">5종을 같은 날</text>
+<text class="s" x="131.0" y="170" text-anchor="middle">동결</text>
+<rect class="key" x="256" y="70" width="488" height="300" rx="10"/>
+<text class="t" x="500.0" y="98" text-anchor="middle">2. 측정: 도구마다 새 러너 하나, 동시에 실행</text>
+<rect class="box" x="272.0" y="116" width="90" height="32" rx="6"/>
+<text class="s" x="317.0" y="137" text-anchor="middle">syft</text>
+<rect class="box" x="366.5" y="116" width="90" height="32" rx="6"/>
+<text class="s" x="411.5" y="137" text-anchor="middle">trivy</text>
+<rect class="box" x="461.0" y="116" width="90" height="32" rx="6"/>
+<text class="s" x="506.0" y="137" text-anchor="middle">grype</text>
+<rect class="box" x="555.5" y="116" width="90" height="32" rx="6"/>
+<text class="s" x="600.5" y="137" text-anchor="middle">osv-scanner</text>
+<rect class="box" x="650.0" y="116" width="90" height="32" rx="6"/>
+<text class="s" x="695.0" y="137" text-anchor="middle">osv-scalibr</text>
+<rect class="box" x="272.0" y="156" width="90" height="32" rx="6"/>
+<text class="s" x="317.0" y="177" text-anchor="middle">cdxgen</text>
+<rect class="box" x="366.5" y="156" width="90" height="32" rx="6"/>
+<text class="s" x="411.5" y="177" text-anchor="middle">BomLens</text>
+<rect class="box" x="461.0" y="156" width="90" height="32" rx="6"/>
+<text class="s" x="506.0" y="177" text-anchor="middle">ORT</text>
+<rect class="box" x="555.5" y="156" width="90" height="32" rx="6"/>
+<text class="xs" x="600.5" y="177" text-anchor="middle">dependency-check</text>
+<rect class="box" x="650.0" y="156" width="90" height="32" rx="6"/>
+<text class="s" x="695.0" y="177" text-anchor="middle">ScanCode</text>
+<text class="h" x="274" y="216" text-anchor="start">작업마다 하는 일</text>
+<circle class="dot" cx="283" cy="237" r="9"/>
+<text class="n" x="283" y="241" text-anchor="middle">1</text>
+<text class="s" x="300" y="242" text-anchor="start">tools.lock 에 고정한 버전 설치</text>
+<circle class="dot" cx="283" cy="261" r="9"/>
+<text class="n" x="283" y="265" text-anchor="middle">2</text>
+<text class="s" x="300" y="266" text-anchor="start">동결한 DB 스냅샷 불러오기</text>
+<circle class="dot" cx="283" cy="285" r="9"/>
+<text class="n" x="283" y="289" text-anchor="middle">3</text>
+<text class="s" x="300" y="290" text-anchor="start">Maven, Gradle, Go 캐시 미리 채우기</text>
+<circle class="dot" cx="283" cy="309" r="9"/>
+<text class="n" x="283" y="313" text-anchor="middle">4</text>
+<text class="s" x="300" y="314" text-anchor="start">모든 fixture 스캔, 원시 출력 보관</text>
+<text class="lbl" x="274" y="354" text-anchor="start">도구는 러너에서 바로 실행되고, BomLens 는 자체 컨테이너 이미지 안에서 실행된다.</text>
+<rect class="box" x="774" y="78" width="190" height="140" rx="10"/>
+<text class="t" x="869.0" y="108" text-anchor="middle">3. 합치기</text>
+<text class="s" x="869.0" y="132" text-anchor="middle">결과 10개를 합치고</text>
+<text class="s" x="869.0" y="151" text-anchor="middle">이전 회차와 비교 점검,</text>
+<text class="s" x="869.0" y="170" text-anchor="middle">전체 테스트 실행</text>
+<path class="arrow" d="M228,148 L252,148"/>
+<path class="arrow" d="M746,148 L770,148"/>
+<rect class="box" x="36" y="422" width="288" height="118" rx="10"/>
+<text class="t" x="180.0" y="452" text-anchor="middle">벤치마크 저장소</text>
+<text class="s" x="180.0" y="476" text-anchor="middle">fixture, 정답,</text>
+<text class="s" x="180.0" y="495" text-anchor="middle">tools.lock, 어댑터</text>
+<rect class="box" x="356" y="422" width="288" height="118" rx="10"/>
+<text class="t" x="500.0" y="452" text-anchor="middle">공개 레지스트리</text>
+<text class="s" x="500.0" y="476" text-anchor="middle">sha256 으로 고정한 이미지,</text>
+<text class="s" x="500.0" y="495" text-anchor="middle">빌드가 받는 패키지</text>
+<rect class="truth" x="676" y="422" width="288" height="118" rx="10"/>
+<text class="t" x="820.0" y="452" text-anchor="middle">회차 결과</text>
+<text class="s" x="820.0" y="476" text-anchor="middle">점수, 원시 출력, 로그,</text>
+<text class="s" x="820.0" y="495" text-anchor="middle">검토 후 게시</text>
+<path class="arrow" d="M180,420 L180,300 L252,300"/>
+<path class="arrow" d="M500,420 L500,374"/>
+<path class="arrow" d="M869,222 L869,418"/>
+</svg>

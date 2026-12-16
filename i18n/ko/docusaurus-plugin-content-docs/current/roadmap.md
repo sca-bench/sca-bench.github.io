@@ -26,7 +26,7 @@ sidebar_position: 9
 ## 도구
 
 - cve-bin-tool: 바이너리와 펌웨어용. NVD 에서 취약점 DB 를 동결할 수 있게 되면 넣습니다.
-- bomber: 기존 SBOM 을 입력으로 받는 매칭 도구. 그 축의 fixture 와 함께 넣습니다.
+- bomber: 기존 SBOM 을 입력으로 받는 매칭 도구. 그 평가 항목의 fixture 와 함께 넣습니다.
 - OWASP AIBOM Generator: 로컬 파일이 아니라 모델 ID 를 받으므로, Hugging Face 모델 카드와 데이터셋 계보 fixture 와 함께 넣습니다.
 - FOSSology: 두 번째 파일 단위 라이선스 스캐너.
 - 상용 도구는 자체 보고 트랙으로만 받습니다.

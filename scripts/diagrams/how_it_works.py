@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""How it works 페이지의 다이어그램 세 개를 영어판과 한국어판 SVG 로 만든다.
+"""How it works 페이지의 다이어그램 네 개를 영어판과 한국어판 SVG 로 만든다.
 
 사용: python3 scripts/diagrams/how_it_works.py
-출력: static/img/how-it-works/{flow,items,round}.{en,ko}.svg
+출력: static/img/how-it-works/{flow,where,items,round}.{en,ko}.svg
 
 글자는 여기서만 고친다. 그림은 밝은 바탕의 카드로 그려 사이트의 밝은 테마와 어두운 테마 모두에서 읽힌다.
 """
@@ -25,6 +25,7 @@ STYLE = f"""
   .n {{ font-size: 13px; font-weight: 700; fill: #ffffff; }}
   .dot {{ fill: #0969da; }}
   .lbl {{ font-size: 13px; fill: #57606a; }}
+  .xs {{ font-size: 10.5px; fill: #424a53; }}
   .arrow {{ stroke: #57606a; stroke-width: 1.8; fill: none; marker-end: url(#a); }}
 """
 
@@ -210,12 +211,93 @@ def round_(lang: str) -> str:
     return svg(W, H, d["title"], body)
 
 
+# 4. 도구가 실행되는 곳 -------------------------------------------------------
+WHERE = {
+    "en": {
+        "title": "Where the tools run: a GitHub Actions workflow on the standard runner, one fresh runner per tool",
+        "header": "GitHub Actions: the measure workflow on the standard runner (ubuntu-latest, linux/amd64)",
+        "snapshot": ("1. Freeze DBs", ["one job freezes 5", "vulnerability databases", "on the same day"]),
+        "measure": "2. Measure: one fresh runner per tool, in parallel",
+        "steps_title": "IN EACH JOB",
+        "steps": ["install the version pinned in tools.lock", "load the frozen database snapshot", "warm the Maven, Gradle and Go caches", "scan every fixture, keep the raw output"],
+        "note": "Tools run directly on the runner. BomLens runs inside its own container images.",
+        "combine": ("3. Combine", ["merge the 10 results,", "gate against the previous", "round, run all tests"]),
+        "inputs": [
+            ("Benchmark repository", ["fixtures, ground truth,", "tools.lock and adapters"]),
+            ("Public registries", ["images pinned by sha256,", "packages the builds fetch"]),
+            ("Round results", ["scores, raw outputs, logs;", "reviewed, then published"]),
+        ],
+    },
+    "ko": {
+        "title": "도구가 실행되는 곳: 표준 GitHub 러너의 워크플로, 도구마다 새 러너 하나",
+        "header": "GitHub Actions: 표준 러너(ubuntu-latest, linux/amd64)에서 도는 measure 워크플로",
+        "snapshot": ("1. DB 동결", ["한 작업이 취약점 DB", "5종을 같은 날", "동결"]),
+        "measure": "2. 측정: 도구마다 새 러너 하나, 동시에 실행",
+        "steps_title": "작업마다 하는 일",
+        "steps": ["tools.lock 에 고정한 버전 설치", "동결한 DB 스냅샷 불러오기", "Maven, Gradle, Go 캐시 미리 채우기", "모든 fixture 스캔, 원시 출력 보관"],
+        "note": "도구는 러너에서 바로 실행되고, BomLens 는 자체 컨테이너 이미지 안에서 실행된다.",
+        "combine": ("3. 합치기", ["결과 10개를 합치고", "이전 회차와 비교 점검,", "전체 테스트 실행"]),
+        "inputs": [
+            ("벤치마크 저장소", ["fixture, 정답,", "tools.lock, 어댑터"]),
+            ("공개 레지스트리", ["sha256 으로 고정한 이미지,", "빌드가 받는 패키지"]),
+            ("회차 결과", ["점수, 원시 출력, 로그,", "검토 후 게시"]),
+        ],
+    },
+}
+
+TOOLS = ["syft", "trivy", "grype", "osv-scanner", "osv-scalibr", "cdxgen", "BomLens", "ORT", "dependency-check", "ScanCode"]
+
+
+def where(lang: str) -> str:
+    d = WHERE[lang]
+    W, H = 1000, 572
+    body: list[str] = []
+    # GitHub Actions 영역
+    body.append('<rect class="side" x="16" y="16" width="968" height="372" rx="12"/>')
+    body.append(text(36, 46, d["header"], "t", "start"))
+    # 1. 동결
+    body += card(36, 78, 190, 140, d["snapshot"][0], d["snapshot"][1])
+    # 2. 측정
+    mx, my, mw, mh = 256, 70, 488, 300
+    body.append(f'<rect class="key" x="{mx}" y="{my}" width="{mw}" height="{mh}" rx="10"/>')
+    body.append(text(mx + mw / 2, my + 28, d["measure"], "t"))
+    tw, th, tg = 90, 32, 4.5
+    for i, name in enumerate(TOOLS):
+        c, r = i % 5, i // 5
+        x = mx + 16 + c * (tw + tg)
+        y = my + 46 + r * (th + 8)
+        body.append(f'<rect class="box" x="{x}" y="{y}" width="{tw}" height="{th}" rx="6"/>')
+        body.append(text(x + tw / 2, y + 21, name, "s" if len(name) < 14 else "xs"))
+    y = my + 146
+    body.append(text(mx + 18, y, d["steps_title"], "h", "start"))
+    for j, line in enumerate(d["steps"]):
+        body.append(f'<circle class="dot" cx="{mx + 27}" cy="{y + 21 + j * 24}" r="9"/>')
+        body.append(text(mx + 27, y + 25 + j * 24, str(j + 1), "n"))
+        body.append(text(mx + 44, y + 26 + j * 24, line, "s", "start"))
+    body.append(text(mx + 18, my + mh - 16, d["note"], "lbl", "start"))
+    # 3. 합치기
+    body += card(774, 78, 190, 140, d["combine"][0], d["combine"][1])
+    body.append(f'<path class="arrow" d="M228,148 L{mx - 4},148"/>')
+    body.append(f'<path class="arrow" d="M{mx + mw + 2},148 L770,148"/>')
+    # 아래: 입력과 결과
+    xs = [36, 356, 676]
+    for i, (title, lines) in enumerate(d["inputs"]):
+        x = xs[i]
+        cls = "truth" if i == 2 else "box"
+        body += card(x, 422, 288, 118, title, lines, cls)
+    body.append(f'<path class="arrow" d="M180,420 L180,300 L{mx - 4},300"/>')
+    body.append(f'<path class="arrow" d="M500,420 L500,{my + mh + 4}"/>')
+    body.append(f'<path class="arrow" d="M869,222 L869,418"/>')
+    return svg(W, H, d["title"], body)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for lang in ("en", "ko"):
         (OUT / f"flow.{lang}.svg").write_text(flow(lang), encoding="utf-8")
         (OUT / f"items.{lang}.svg").write_text(items(lang), encoding="utf-8")
         (OUT / f"round.{lang}.svg").write_text(round_(lang), encoding="utf-8")
+        (OUT / f"where.{lang}.svg").write_text(where(lang), encoding="utf-8")
 
 
 if __name__ == "__main__":

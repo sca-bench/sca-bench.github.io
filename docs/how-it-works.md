@@ -1,12 +1,12 @@
 ---
 title: How it works
-description: "The whole benchmark on one page, with diagrams: how a score is made, what each evaluation item measures, and how a round runs."
+description: "The whole benchmark on one page, with diagrams: how a score is made, where the tools run, what each evaluation item measures, and how a round runs."
 sidebar_position: 1.5
 ---
 
 # How it works
 
-This page shows the whole benchmark in three diagrams. Each section links to the page with the exact rules.
+This page shows the whole benchmark in four diagrams. Each section links to the page with the exact rules.
 
 ## How a score is made
 
@@ -19,6 +19,18 @@ Tools report the same thing in different forms, so their outputs are normalized 
 The ground truth is what the build for one target (usually `linux/amd64`) actually ships. It is curated from that build, reviewed separately from its author, and rebuilt by a script before every round to confirm it has not drifted. A tool that lists everything the manifest declares, including dependencies the build leaves out, loses precision. That is intended: an SBOM exists to describe what you shipped. See [Methodology](./methodology.md).
 
 Scores, every raw tool output and the ground truth are all public, so anyone can rescore a round.
+
+## Where the tools run
+
+![The measure workflow on the standard GitHub runner: one job freezes the vulnerability databases, ten jobs each run one tool on a fresh runner, and a final job combines and checks the results](/img/how-it-works/where.en.svg)
+
+Every tool runs on GitHub Actions, in the `measure` workflow of the [benchmark repository](https://github.com/sca-bench/sca-benchmark), on the standard runner (`ubuntu-latest`, `linux/amd64`). Results produced on anyone's own machine are not used for the public leaderboard.
+
+1. One job freezes the five vulnerability databases on the same day and stores them as an artifact, so every tool that matches vulnerabilities uses the same data.
+2. Each of the 10 tools then gets its own fresh runner, and the jobs run in parallel. A job installs the tool version pinned in `tools.lock`, loads the frozen databases, fills the Maven, Gradle and Go caches, then scans every fixture and keeps the raw output. Most tools run directly on the runner; BomLens runs inside its own container images, as it is meant to be used. Fixtures come from the benchmark repository, container images are pulled by their pinned sha256 hash, and builds fetch their packages from the public registries.
+3. A last job merges the 10 results, compares them with the previous round (the gate) and runs the full test suite. The results are reviewed before anything is published.
+
+Anyone can run the same workflow in a fork to reproduce the results. Vulnerability scores can differ if the databases are frozen on a different day.
 
 ## What each evaluation item measures
 
