@@ -64,7 +64,7 @@ The deadline is 30 days after the round's results are published. A fixture of a 
 ### Verification and publication
 
 1. The operators import the submission with `submission import`, which rescores the raws with the benchmark code. Vendors do not compute scores, and a submission with check errors is refused.
-2. The scores, the manifest and the raw outputs are published. The result shows the version, round, run date, settings and the vulnerability database date with its difference from each fixture's snapshot. Private holdout fixtures cannot be applied, and the result says so.
+2. The scores, the manifest and the raw outputs are published. The result shows the version, round, run date, settings and the vulnerability database date with its difference from each fixture's snapshot.
 3. Self-reported scores are kept under `<tool>@self-reported`, so they never replace results of a tool we run ourselves. Within a round, the latest valid submission replaces earlier ones, which are kept as history.
 
 ### Neutrality

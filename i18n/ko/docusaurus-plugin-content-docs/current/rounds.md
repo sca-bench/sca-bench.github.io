@@ -56,6 +56,7 @@ sidebar_position: 6
 - 두 결과에 모두 있는 463칸 가운데 24칸에서 주요 지표가 달라졌습니다. 2026-12-14 결과에는 cdxgen, ORT, syft, osv-scalibr 의 fixture 6종과 dependency-check 의 2종도 빠져 있었습니다. 칸별 값과 원인은 [결과 요약](https://github.com/sca-bench/sca-benchmark/blob/main/reports/SUMMARY.md)에 있습니다.
 - 첫 실행은 파일을 옮기는 스크립트가 일부 fixture 의 실행 권한을 빠뜨려 쓰지 않았습니다. 채택한 실행에서는 ORT 와 dependency-check 가 Maven, Gradle fixture 에 빈 결과를 내, 같은 커밋과 DB 로 두 작업만 다시 실행했습니다.
 - 2026-12 의 첫 측정부터 모든 공개 fixture 가 목적, lockfile 상태, 도출 방법, 검토 기록을 갖췄고, 스캔 대상 자신은 채점하지 않으며, 라이선스 누락 수를 따로 보여 줍니다(`licenseMissing`).
+- 소스 fixture 의 컴포넌트 F1 평균은 기존 30종에서 BomLens 0.99, trivy 0.53 이고, 새로 넣은 5종에서는 BomLens 0.77, trivy 0.84 입니다. 나머지 도구는 결과 요약에 있습니다.
 - cve-bin-tool 은 어댑터를 만들었지만 NVD 에서 취약점 DB 를 만들지 못해 측정하지 않았습니다.
 
 정정: 2026-10, 2026-11 회차와 2026-12-14 결과에서 trivy 의 go-reach-called-bin 점수(호출 취약점 유지 0)는 틀렸습니다. Go 바이너리를 읽는 `rootfs` 대신 `fs` 대상으로 trivy 를 실행한 벤치마크의 오류이며, trivy 의 결함이 아닙니다. 바로잡은 점수는 1.00 입니다.

@@ -105,6 +105,6 @@ The lockfile column shows whether a lockfile is present, deliberately absent, or
 
 - One variable per fixture pair. Controls such as node-lock and npm-nolock, or gradle-samename-subproject and gradle-distinct-subproject, differ in a single condition.
 - Ground truth is derived from a build or install, recorded with a rerunnable script, and reviewed separately from its author. See [Methodology](./methodology.md#verification).
-- Each new fixture type comes with a private holdout fixture of the same type.
+- New fixtures are published after the round's tool versions are fixed, and averages on existing and new fixtures are shown side by side.
 
 The detailed table with findings per fixture, in Korean, is in [docs/fixtures.md](https://github.com/sca-bench/sca-benchmark/blob/main/docs/fixtures.md). Each fixture's block on the <LeaderboardLink>leaderboard</LeaderboardLink> shows scores, misses, false positives and the curated reasons.

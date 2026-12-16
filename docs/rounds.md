@@ -56,6 +56,7 @@ These results replace the ones published on 2026-12-14, which were measured on a
 - Of the 463 cells in both results, 24 have a different main metric. The 2026-12-14 results also lacked cdxgen, ORT, syft and osv-scalibr on six fixtures, and dependency-check on two. The [results summary](https://github.com/sca-bench/sca-benchmark/blob/main/reports/SUMMARY.md) (in Korean) lists every cell and its cause.
 - The first run was discarded because our copy script dropped execute permissions on some fixtures. In the adopted run, the ORT and dependency-check jobs were rerun on the same commit and databases after returning empty Maven and Gradle results.
 - Since the first 2026-12 measurement, every public fixture records its purpose, lockfile status, derivation and review, the scan target itself is not scored, and missing licenses are reported separately (`licenseMissing`).
+- BomLens averages 0.99 on the 30 source fixtures that existed before and 0.77 on the 5 new ones; trivy averages 0.53 and 0.84. The summary lists every tool.
 - cve-bin-tool was prepared but not measured, because its vulnerability database could not be built from NVD.
 
 Correction: trivy's score on go-reach-called-bin (called vulnerabilities kept, 0) was wrong in rounds 2026-10 and 2026-11 and in the 2026-12-14 results. The benchmark ran trivy with the `fs` target, which does not read Go binaries, instead of `rootfs`. This was our error, not a trivy defect. The corrected score is 1.00.

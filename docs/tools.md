@@ -31,9 +31,9 @@ Each tool is run as released. Improvements made after seeing a round's results a
 
 Some tools cannot be rerun by the public, for example because they need a license or an account. Their vendors can run the tool on the public fixtures themselves and submit the raw outputs. The benchmark rescores those outputs with its own code; vendors never compute their own scores. The results are published as a separate self-reported grade with the label "not independently reproduced", and they are never mixed into the reproducible ranking. See [Submit your tool](./submit.md).
 
-## Private holdout fixtures
+## Existing and new fixtures
 
-To catch tools tuned to the public fixtures, the operators keep private fixtures of the same types. The same tools run on them and the results are compared with the public average; a public average well above the holdout average (0.2 or more) is flagged as a sign of overfitting. From 2027, each round publishes BomLens's gap between the two averages, because the operator also uses the public fixtures to fix BomLens (see [About](./about.md)). Holdout inputs, ground truth and other individual scores are not published, since publishing them would remove the safeguard. Holdout checks cannot apply to vendor submissions, and such results say so.
+Tools can end up tuned to fixtures whose ground truth is public. To make that visible, each round adds new fixtures, and the leaderboard record shows each tool's average on the existing fixtures next to its average on the new ones. New fixtures are published only after the tool versions for the round are fixed, so no measured release can have been changed in response to them. A lower average on new fixtures is not proof of tuning, because new fixtures can also be harder. The operator sees new fixtures before they are published, and this remains a limit for BomLens.
 
 ## Candidates
 

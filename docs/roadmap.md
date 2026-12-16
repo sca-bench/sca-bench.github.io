@@ -41,4 +41,4 @@ The leaderboard will not change how scores are computed (that belongs to the met
 ## Operations
 
 - Keep refreshing the vulnerability database snapshot each round, with the complete vulnerability fixtures rechecked first.
-- Keep the private holdout fixtures in step with new fixture types.
+- Add new types of public fixtures every round, so that existing and new fixtures can be compared.

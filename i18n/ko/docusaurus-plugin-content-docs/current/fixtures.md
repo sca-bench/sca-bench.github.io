@@ -105,6 +105,6 @@ lockfile 칸은 lockfile 이 있는지, 일부러 뺐는지, 해당 없는지를
 
 - 대조 쌍은 조건 하나만 다르게 둡니다. node-lock 과 npm-nolock, gradle-samename-subproject 와 gradle-distinct-subproject 가 그 예입니다.
 - 정답은 빌드나 설치로 도출하고, 다시 실행할 스크립트와 함께 기록하며, 작성자와 분리해 검토합니다. [방법론](./methodology.md#verification)을 참고하세요.
-- 새 유형의 fixture 를 넣을 때는 같은 유형의 비공개 검증 fixture 를 함께 만듭니다.
+- 새 fixture 는 회차의 도구 버전을 확정한 뒤에 공개하고, 기존 fixture 평균과 새 fixture 평균을 나란히 보여 줍니다.
 
 fixture 별 발견 사항을 담은 상세 표는 벤치마크 저장소의 [docs/fixtures.md](https://github.com/sca-bench/sca-benchmark/blob/main/docs/fixtures.md)에 있습니다. <LeaderboardLink>리더보드</LeaderboardLink>의 fixture 블록에서는 점수, 미탐, 과탐과 큐레이션한 근거를 함께 볼 수 있습니다.
