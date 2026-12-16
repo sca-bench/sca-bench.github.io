@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" role="img" aria-label="점수가 만들어지는 과정: 검증 대상을 SCA 도구로 스캔하고, 출력을 정규화해 실제 빌드 결과로 만든 정답과 대조한다">
+<title>점수가 만들어지는 과정: 검증 대상을 SCA 도구로 스캔하고, 출력을 정규화해 실제 빌드 결과로 만든 정답과 대조한다</title>
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+  .bg { fill: #f6f8fa; }
+  .box { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.5; }
+  .key { fill: #ddf4ff; stroke: #54aeff; stroke-width: 1.5; }
+  .truth { fill: #fff8c5; stroke: #d4a72c; stroke-width: 1.5; }
+  .side { fill: #ffffff; stroke: #8c959f; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .t { font-size: 17px; font-weight: 600; fill: #1f2328; }
+  .s { font-size: 14px; fill: #424a53; }
+  .h { font-size: 12px; font-weight: 600; fill: #6e7781; letter-spacing: .02em; }
+  .n { font-size: 13px; font-weight: 700; fill: #ffffff; }
+  .dot { fill: #0969da; }
+  .lbl { font-size: 13px; fill: #57606a; }
+  .arrow { stroke: #57606a; stroke-width: 1.8; fill: none; marker-end: url(#a); }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<rect class="bg" x="0" y="0" width="1000" height="380" rx="14"/>
+<rect class="box" x="16" y="36" width="168" height="120" rx="10"/>
+<text class="t" x="100.0" y="66" text-anchor="middle">검증 대상(fixture)</text>
+<text class="s" x="100.0" y="90" text-anchor="middle">버전을 고정한 시험용</text>
+<text class="s" x="100.0" y="109" text-anchor="middle">프로젝트: 소스, 이미지,</text>
+<text class="s" x="100.0" y="128" text-anchor="middle">바이너리, 펌웨어</text>
+<path class="arrow" d="M187,96.0 L210,96.0"/>
+<rect class="box" x="214" y="36" width="168" height="120" rx="10"/>
+<text class="t" x="298.0" y="66" text-anchor="middle">SCA 도구</text>
+<text class="s" x="298.0" y="90" text-anchor="middle">오픈소스 도구 10종,</text>
+<text class="s" x="298.0" y="109" text-anchor="middle">버전은 tools.lock 에</text>
+<text class="s" x="298.0" y="128" text-anchor="middle">고정</text>
+<path class="arrow" d="M385,96.0 L408,96.0"/>
+<rect class="box" x="412" y="36" width="168" height="120" rx="10"/>
+<text class="t" x="496.0" y="66" text-anchor="middle">정규화</text>
+<text class="s" x="496.0" y="90" text-anchor="middle">도구 출력을 purl,</text>
+<text class="s" x="496.0" y="109" text-anchor="middle">SPDX 라이선스,</text>
+<text class="s" x="496.0" y="128" text-anchor="middle">CVE 식별자로 맞춤</text>
+<path class="arrow" d="M583,96.0 L606,96.0"/>
+<rect class="key" x="610" y="36" width="168" height="120" rx="10"/>
+<text class="t" x="694.0" y="66" text-anchor="middle">채점</text>
+<text class="s" x="694.0" y="90" text-anchor="middle">정답과 대조해</text>
+<text class="s" x="694.0" y="109" text-anchor="middle">평가 항목마다</text>
+<text class="s" x="694.0" y="128" text-anchor="middle">따로 채점</text>
+<path class="arrow" d="M781,96.0 L804,96.0"/>
+<rect class="box" x="808" y="36" width="168" height="120" rx="10"/>
+<text class="t" x="892.0" y="66" text-anchor="middle">리더보드</text>
+<text class="s" x="892.0" y="90" text-anchor="middle">점수, 원시 출력,</text>
+<text class="s" x="892.0" y="109" text-anchor="middle">정답을 모두</text>
+<text class="s" x="892.0" y="128" text-anchor="middle">공개</text>
+<rect class="truth" x="489.0" y="236" width="330" height="118" rx="10"/>
+<text class="t" x="654.0" y="266" text-anchor="middle">정답(ground truth)</text>
+<text class="s" x="654.0" y="290" text-anchor="middle">정해진 빌드 타깃(linux/amd64)의 실제</text>
+<text class="s" x="654.0" y="309" text-anchor="middle">빌드 결과로 큐레이션하고 따로 검토,</text>
+<text class="s" x="654.0" y="328" text-anchor="middle">회차마다 스크립트로 다시 빌드해 확인</text>
+<path class="arrow" d="M694.0,234 L694.0,161"/>
+<path class="arrow" d="M100.0,158 L100.0,295.0 L485.0,295.0"/>
+<text class="lbl" x="114.0" y="285.0" text-anchor="start">빌드 타깃으로 빌드</text>
+</svg>

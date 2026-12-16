@@ -7,7 +7,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Benchmark',
       collapsed: false,
-      items: ['methodology', 'scoring', 'fixtures', 'tools', 'rounds'],
+      items: ['how-it-works', 'methodology', 'scoring', 'fixtures', 'tools', 'rounds'],
     },
     {
       type: 'category',

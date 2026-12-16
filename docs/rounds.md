@@ -12,6 +12,12 @@ Results are measured in rounds. Within a round, three things stay fixed so that 
 - Vulnerability databases, frozen on one day for all vulnerability tools (the `dbSnapshot` date).
 - Ground truth, rechecked with `truth-check` before measuring.
 
+## Where the official measurement runs
+
+From the 2026-12 remeasurement on, the official measurement runs on the standard GitHub runner (`ubuntu-latest`, `linux/amd64`) through the `measure` workflow in the benchmark repository. Each tool runs as its own job, and the workflow also pins what the tools depend on besides their own version: the JDK, the Android SDK image, the Python and Go versions, and dependency caches warmed before measuring. Rerunning the workflow on the same round gives the same scores. Earlier rounds were measured on an operator's laptop. The steps of a round are shown in [How it works](./how-it-works.md#how-a-round-runs).
+
+## Run record
+
 The <LeaderboardLink>leaderboard</LeaderboardLink> shows the latest round. Its run record (`results/public/run-info.json`) lists the run date, the database snapshot and the pinned tool versions, and every result keeps the version that actually ran.
 
 ## Published rounds

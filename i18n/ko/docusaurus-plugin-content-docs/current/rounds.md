@@ -12,6 +12,12 @@ sidebar_position: 6
 - 취약점 DB: 모든 취약점 도구의 DB 를 같은 날 동결합니다(`dbSnapshot` 날짜).
 - 정답 데이터: 측정 전에 `truth-check` 로 다시 확인합니다.
 
+## 공식 측정 환경
+
+2026-12 재측정부터 공식 측정은 벤치마크 저장소의 `measure` 워크플로로 표준 GitHub 러너(`ubuntu-latest`, `linux/amd64`)에서 합니다. 도구마다 별도 작업으로 실행하고, 도구 버전 말고도 결과에 영향을 주는 JDK, Android SDK 이미지, Python 과 Go 버전, 측정 전에 미리 받아 두는 의존성 캐시를 워크플로에 고정합니다. 같은 회차를 다시 실행하면 같은 점수가 나옵니다. 그 이전 회차는 운영자의 노트북에서 측정했습니다. 회차 단계는 [한눈에 보는 벤치마크](./how-it-works.md#회차-절차)에 그림으로 있습니다.
+
+## 실행 기록
+
 <LeaderboardLink>리더보드</LeaderboardLink>는 최근 회차를 보여 줍니다. 실행 기록(`results/public/run-info.json`)에 실행 일자, DB 스냅샷, 고정 도구 버전이 있고, 각 결과에는 실제로 실행된 버전이 남습니다.
 
 ## 게시된 회차

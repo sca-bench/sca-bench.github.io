@@ -38,6 +38,7 @@ The latest round is 2026-12, with a vulnerability database snapshot taken on 202
 ## Where to go next
 
 - To read scores: open the <LeaderboardLink>leaderboard</LeaderboardLink>. It starts with a short guide to reading it.
+- To see the whole process in diagrams: [How it works](./how-it-works.md).
 - To understand how ground truth is built: [Methodology](./methodology.md).
 - To see the test inputs: [Fixtures](./fixtures.md).
 - To add your tool: [Submit your tool](./submit.md).

@@ -38,6 +38,7 @@ SCA Bench 는 그 정답을 제공합니다. SBOM(Software Bill of Materials)은
 ## 어디서부터 볼까요
 
 - 점수를 보려면 <LeaderboardLink>리더보드</LeaderboardLink>를 엽니다. 맨 위에 리더보드를 읽는 법이 짧게 정리되어 있습니다.
+- 전체 과정을 그림으로 보려면 [한눈에 보는 벤치마크](./how-it-works.md)를 봅니다.
 - 정답을 어떻게 만드는지 알고 싶다면 [방법론](./methodology.md)을 봅니다.
 - 검증 대상 입력은 [Fixture](./fixtures.md)에 정리되어 있습니다.
 - 도구를 올리려면 [도구 제출](./submit.md)을 봅니다.
