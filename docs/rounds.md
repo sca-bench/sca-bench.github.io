@@ -24,7 +24,7 @@ The <LeaderboardLink>leaderboard</LeaderboardLink> shows the latest round. Its r
 
 | Round | DB snapshot | Fixtures | Version rule |
 |---|---|---|---|
-| 2026-12 | 2026-12-13 | 45 | latest stable release as of the snapshot date |
+| 2026-12 | 2026-12-16 | 54 | latest stable release as of the snapshot date |
 | 2026-11 | 2026-11-14 | 38 | latest stable release as of the snapshot date |
 | 2026-10 | 2026-10-14 | 31 | latest stable release as of 2026-10-15 (exception to the 14-day rule of earlier rounds) |
 
@@ -37,22 +37,28 @@ The <LeaderboardLink>leaderboard</LeaderboardLink> shows the latest round. Its r
 | trivy | 0.76.0 | 0.76.2 | 0.77.0 |
 | osv-scanner | 2.7.0 | 2.7.1 | 2.7.1 |
 | osv-scalibr | 0.5.3 | 0.5.3 | 0.5.4 |
-| cdxgen | 13.4.0 | 13.7.0 | 13.9.0 |
+| cdxgen | 13.4.0 | 13.7.0 | 13.10.0 |
 | ort | 96.0.0 | 99.0.0 | 101.0.0 |
-| dependency-check | 13.0.0 | 13.0.0 | 13.0.0 |
-| bomlens | 1.13.4 | 1.15.0 | 1.15.13 |
+| dependency-check | 13.0.0 | 13.0.0 | 13.1.0 |
+| bomlens | 1.13.4 | 1.15.0 | 1.15.16 |
 | scancode | 32.5.0 | 32.5.0 | 33.0.0 |
 
 ## Round notes
 
 ### 2026-12
 
-- grype and trivy databases built on 2026-12-12. dependency-check downloaded the full NVD data on the snapshot day.
-- Every public fixture now records its purpose, lockfile status, derivation and review, checked by a test.
-- New fixtures with complete vulnerability ground truth: maven-vuln-pinned, py-vuln-pinned and npm-vuln-transitive.
-- image-debian-backport gained 13 applicable CVEs (glibc and OpenSSL), from 69 to 82. The other complete fixtures did not change.
-- The scan target itself is no longer scored, and missing licenses are reported separately (`licenseMissing`).
+These results replace the ones published on 2026-12-14, which were measured on an operator's laptop. Tool maintainers have not individually checked them.
+
+- Measured on the standard GitHub runner for the first time ([run 49776238302](https://github.com/sca-bench/sca-benchmark/actions/runs/49776238302)). All five vulnerability databases were frozen on 2026-12-16.
+- Nine new fixtures: four real applications (bat, BookStack, Caddy, Saleor), four uber JARs and one Maven project whose dependency embeds other libraries.
+- Ground truth: npm-vuln-transitive gained CVE-2026-137201, published on 2026-12-15. go-midsize dropped four modules whose code is not in the built binary.
+- grype is no longer scored on components, because its output lists only packages with matched vulnerabilities.
+- Of the 463 cells in both results, 24 have a different main metric. The 2026-12-14 results also lacked cdxgen, ORT, syft and osv-scalibr on six fixtures, and dependency-check on two. The [results summary](https://github.com/sca-bench/sca-benchmark/blob/main/reports/SUMMARY.md) (in Korean) lists every cell and its cause.
+- The first run was discarded because our copy script dropped execute permissions on some fixtures. In the adopted run, the ORT and dependency-check jobs were rerun on the same commit and databases after returning empty Maven and Gradle results.
+- Since the first 2026-12 measurement, every public fixture records its purpose, lockfile status, derivation and review, the scan target itself is not scored, and missing licenses are reported separately (`licenseMissing`).
 - cve-bin-tool was prepared but not measured, because its vulnerability database could not be built from NVD.
+
+Correction: trivy's score on go-reach-called-bin (called vulnerabilities kept, 0) was wrong in rounds 2026-10 and 2026-11 and in the 2026-12-14 results. The benchmark ran trivy with the `fs` target, which does not read Go binaries, instead of `rootfs`. This was our error, not a trivy defect. The corrected score is 1.00.
 
 ### 2026-11
 
