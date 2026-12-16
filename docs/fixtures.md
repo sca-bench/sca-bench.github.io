@@ -1,6 +1,6 @@
 ---
 title: Fixtures
-description: The 45 test inputs of round 2026-12, grouped by ecosystem and input type.
+description: The 54 test inputs of round 2026-12, grouped by ecosystem and input type.
 sidebar_position: 4
 ---
 
@@ -8,7 +8,7 @@ sidebar_position: 4
 
 A fixture is a test input with its ground truth. Fixtures are designed so that tools diverge: with a lockfile most tools converge and the comparison says little, while without one, or in ecosystems where only the build resolves transitive dependencies (Gradle, Go and others), the difference between build-aware tools and manifest parsers shows.
 
-Round 2026-12 has 45 fixtures: 36 source, 3 container image, 4 binary and 2 firmware. Seven of them have complete vulnerability ground truth (`vulnComplete`) and also score vulnerability precision. Each fixture is in `fixtures/<name>/` with its ground truth in `expected/<name>.json`.
+Round 2026-12 has 54 fixtures: 41 source, 3 container image, 8 binary and 2 firmware. Twelve of them have complete vulnerability ground truth (`vulnComplete`) and also score vulnerability precision. Each fixture is in `fixtures/<name>/` with its ground truth in `expected/<name>.json`.
 
 The lockfile column shows whether a lockfile is present, deliberately absent, or not applicable.
 
@@ -32,6 +32,7 @@ The lockfile column shows whether a lockfile is present, deliberately absent, or
 | py-range | absent (ranges) | Range lower bound versus the version actually installed |
 | py-vuln-pinned | present (`==` pins) | Vulnerability precision for PyPI, with fix version boundaries and a same-name package in another ecosystem as traps (complete) |
 | uv-lock | present | The `uv.lock` format, dev group excluded |
+| app-saleor | present (uv.lock) | A real application (Saleor 3.23.54): 151 installed packages; dev group and Windows-only entries in the lockfile are false positives |
 | license-metadata-hard | present | Licenses only: empty, non-standard, conflicting with the LICENSE file, exceptions and dual licenses |
 
 ## Java (Maven, Gradle, Android)
@@ -42,6 +43,7 @@ The lockfile column shows whether a lockfile is present, deliberately absent, or
 | maven-duplicate-dependency | absent (pom) | A POM that declares the same dependency twice; Maven 3.9 resolves it with a warning |
 | maven-scope-mix | absent (pom) | compile, optional, provided, system and test scopes; truth is the war's `WEB-INF/lib` |
 | maven-vuln-pinned | absent (pom) | Vulnerability precision and recall, two CVEs only reachable through a transitive dependency, a test-scope CVE as a trap (complete) |
+| maven-shaded-dependency | absent (pom) | A dependency (grpc-netty-shaded) that embeds relocated Netty; 38 of 39 applicable CVEs are in the embedded code (complete) |
 | gradle-nolock | absent | Transitive detection in a build-dependent ecosystem |
 | gradle-lock | present | Control for gradle-nolock; with a lock, tools converge |
 | gradle-samename-subproject | absent | Root and subproject share the same name, group and version |
@@ -56,7 +58,8 @@ The lockfile column shows whether a lockfile is present, deliberately absent, or
 | Fixture | Lockfile | What it tests |
 |---|---|---|
 | go-mod | present (go.sum) | A Windows-only transitive module that a Linux build does not link |
-| go-midsize | present (go.sum) | A real program with 68 linked modules; unlinked modules in go.sum are false positives |
+| go-midsize | present (go.sum) | A real program with 64 modules whose code is in the built binary; modules only in go.sum or fully removed by the linker are false positives |
+| app-caddy | present (go.sum) | A real application (Caddy v2.11.9): 155 modules whose code is in the built binary |
 | go-vuln-subpackage | present (go.sum) | Advisories per subpackage of one module, a GHSA without a CVE alias (complete) |
 | go-reach-called | present (go.sum) | Reachability: the affected function is called |
 | go-reach-uncalled | present (go.sum) | Reachability: same module, the affected function is not called |
@@ -66,8 +69,10 @@ The lockfile column shows whether a lockfile is present, deliberately absent, or
 | Fixture | Ecosystem | Lockfile | What it tests |
 |---|---|---|---|
 | rust-cargo | Rust | absent | `Cargo.toml` without `Cargo.lock` |
+| app-bat | Rust | present (Cargo.lock) | A real application (bat v0.27.0): 142 crates whose code is in the release binary, out of 299 in the lockfile |
 | cpp-conan | C/C++ (Conan 2) | absent | Static linking with a transitive dependency; a build-only tool requirement is a trap |
 | php-nolock | PHP (Composer) | absent | Resolution without a lockfile, `require-dev` excluded |
+| app-bookstack | PHP (Composer), JavaScript | present | A real application (BookStack v26.12): 165 components in the production release, including a committed JavaScript bundle and copied libraries |
 | ruby-nolock | Ruby (Bundler) | absent | Resolution without a lockfile, development and test groups excluded |
 | src-licenses | source files | n/a | File-level licenses in source files |
 | license-mix | source files | n/a | Mixed and copied licenses in source files |
@@ -89,6 +94,10 @@ The lockfile column shows whether a lockfile is present, deliberately absent, or
 | binary-go | Mach-O | Go module detection from build info, including transitive modules |
 | go-reach-called-bin | ELF | Reachability from binary symbols, affected function called |
 | go-reach-uncalled-bin | ELF | Reachability from binary symbols, affected function not called |
+| maven-uber-jar | JAR | Six libraries merged into one JAR with their Maven metadata kept (complete) |
+| maven-uber-jar-bare | JAR | The same kind of JAR with Maven metadata and manifest removed, so no coordinates are left (complete) |
+| maven-shade-relocated | JAR | The same libraries with their packages renamed by relocation (complete) |
+| maven-patched-fork | JAR | commons-text 1.9 rebuilt with a backported security fix; reporting the fixed CVE is a false positive (complete) |
 | firmware-busybox | squashfs | Unpacking a firmware filesystem |
 | firmware-openwrt | squashfs | Official OpenWrt 25.12.6 x86/64 rootfs, 182 packages from the install record |
 
