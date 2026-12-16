@@ -28,6 +28,8 @@ npm run try -- "my-tool scan {src} --format cyclonedx-json -o {out}"
 
 This scans eight small projects, scores the results and writes a report. If the tool prints the result instead of writing a file, leave out `{out}`.
 
+To compare several tools, give each one its own folder with `--dir`, for example `--dir eval-a`.
+
 ## Tools with only a web page
 
 1. Run `npm run try`. It prepares eight small projects in `my-eval/inputs`, each as a folder and a `.zip`.
@@ -48,7 +50,13 @@ For Maven in a CSV, write the name as `group:artifact`. Types are `npm`, `pypi`,
 
 Your tool's averages appear next to the published tools, calculated on the same projects. Open `my-eval/report.html` to see, for each project, what the tool missed and what it reported that is not in the shipped software. How each score is calculated is in [Scoring](./scoring.md).
 
-Eight projects show strengths and weaknesses, not a ranking. Use `--all` for every source and JAR project, or `--only java-maven,py-pinned` for the ones closest to your work.
+Eight projects show strengths and weaknesses, not a ranking. Use `--all` for every source and JAR project measured in the current round, or `--only java-maven,py-pinned` for the ones closest to your work.
+
+If your tool scans a JAR file with a different command, add it with `--jar`:
+
+```bash
+npm run try -- "my-tool fs {src} -o {out}" --all --jar "my-tool jar {src} -o {out}"
+```
 
 ## Putting a tool on the leaderboard
 
@@ -57,8 +65,10 @@ You do not need to submit anything to evaluate a tool. Submitting is for people 
 | Your tool | What to do |
 |---|---|
 | Open source, and anyone can run it from a command line | Open a PR that adds [one entry](./submit.md#open-source-tools). We run the tool, so you do not send results |
-| Needs a license or an account | Run `npm run try -- --submit`. It asks a few questions and builds `my-eval/submission.zip`. Attach it to a [new issue](https://github.com/sca-bench/sca-benchmark/issues/new?template=tool-add.md) |
+| Needs a license or an account | Run with `--all`, then run `npm run try -- --submit`. It shows the deadline, asks a few questions, checks the files and builds `my-eval/submission.zip`. Attach it to a [new issue](https://github.com/sca-bench/sca-benchmark/issues/new?template=tool-add.md) |
 
-`--submit` sends nothing by itself. Projects of an input type your tool supports score 0 if their result is missing, so run with `--all` first. Submitted scores and raw outputs are published and labeled as self-reported. The rules are in [Submit a tool](./submit.md).
+`--submit` sends nothing by itself. Projects of an input type your tool supports score 0 if their result is missing, which is why `--all` comes first. A submission needs CycloneDX or SPDX files, not CSV. Submitted scores and raw outputs are published and labeled as self-reported. The rules are in [Submit a tool](./submit.md).
+
+The 2026-12 round is being measured again and its results are under review until December 30, 2026. Please submit after the new results are published, because the projects and the database date change. You can evaluate your tool now.
 
 If you use a commercial tool but do not develop it, check its license before sharing results. Some licenses restrict publishing benchmark results.

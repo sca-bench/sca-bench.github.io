@@ -45,15 +45,19 @@ CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구는 �
 
 라이선스나 계정 조건 때문에 외부에서 다시 실행하기 어려운 도구는 벤더가 회차의 공개 fixture 에 직접 실행해 원시 출력을 제출합니다. 점수는 벤치마크 코드가 계산하고, 결과는 "벤더 자체 보고, 독립 재현 안 됨" 표시와 함께 별도 등급으로 게시됩니다. 전체 규칙은 [docs/vendor-submission.ko.md](https://github.com/sca-bench/sca-benchmark/blob/main/docs/vendor-submission.ko.md)에 있습니다.
 
-### 제출 순서
+### 간단한 방법
 
-모든 명령은 [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark) 를 받아 `npm install` 한 뒤 실행합니다.
+`npm run try` 가 도구를 실행하고, 매니페스트를 채우고, 파일을 검사해 첨부할 zip 하나를 만듭니다. 방법은 [내 도구 평가하기](./evaluate.md#리더보드에-올리기)에 있습니다.
+
+### 직접 만드는 방법
+
+컨테이너 이미지 결과도 함께 내거나 자체 파이프라인에서 도구를 실행할 때 쓰는 순서입니다. 모든 명령은 [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark) 를 받아 `npm install` 한 뒤 실행합니다.
 
 1. 현재 회차의 입력을 받습니다: `npx tsx runner/cli.ts submission prepare <inputs>`. fixture 마다 입력을 `<inputs>/<fixture>/` 에 두고(원격 소스는 받아서 sha256 을 대조하고, 이미지는 sha256 해시로 고정한 참조로 줍니다), 입력 종류, 빌드 타깃, 평가 항목, 해시를 적은 `inputs.json` 을 씁니다. 목록만 필요하면 `submission inputs --out inputs.json` 을 씁니다.
-2. 도구가 지원하는 입력 종류의 모든 fixture 에 설정 하나로 도구를 실행합니다. fixture 마다 원시 출력 하나를 `<submission>/raw/<fixture>.<임의>.json` 으로 저장합니다. 형식은 CycloneDX JSON 또는 SPDX 2.x JSON 이고, 취약점은 CycloneDX 에서만 읽습니다.
+2. 도구가 지원하는 입력 종류의 모든 fixture 에 도구를 실행합니다. 입력 종류가 같으면 설정도 같아야 합니다. fixture 마다 원시 출력 하나를 `<submission>/raw/<fixture>.<임의>.json` 으로 저장합니다. 형식은 CycloneDX JSON 또는 SPDX 2.x JSON 이고, 취약점은 CycloneDX 에서만 읽습니다.
 3. `npx tsx runner/cli.ts submission hash <submission>` 이 raw 마다 sha256 을 담은 `submission.json` 을 만듭니다. 나머지 필드를 채웁니다: 도구 이름, 정확한 버전, 회차, 실행일, 실행 환경, 설정, 평가 항목, 지원 입력 종류, 취약점 DB 날짜(취약점 평가 항목을 낼 때), 연락처, 그리고 확인 항목 `singleConfiguration` 과 `publicationConsent`.
 4. `npx tsx runner/cli.ts submission check <submission>` 이 매니페스트와 raw 를 검사하고, 빠진 fixture 와 읽지 못한 파일을 알리고, 점수 미리보기 표를 냅니다. 아무것도 쓰지 않습니다.
-5. 이슈 템플릿 "도구 등재 요청"을 열어 제출 디렉토리(또는 링크)와 check 출력을 첨부합니다.
+5. 이슈 템플릿 "도구 등재 요청"을 열어 제출 디렉토리를 zip 으로 묶어 첨부하거나 링크를 적습니다.
 
 마감은 회차의 취약점 DB 동결일로부터 30일입니다. 지원한다고 밝힌 입력 종류의 fixture 에 raw 가 없으면 0 점이며, 우리가 실행하는 도구와 같은 규칙입니다.
 
