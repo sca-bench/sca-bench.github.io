@@ -1,9 +1,9 @@
 {
   "homepage.meta.title": {
-    "message": "SCA Bench: 정답 데이터로 재는 SCA 도구 벤치마크"
+    "message": "SCA Bench: 정답 데이터로 재는 소프트웨어 구성 분석(SCA) 도구 벤치마크"
   },
   "homepage.meta.description": {
-    "message": "실제 빌드 결과에서 도출한 정답 데이터로 SCA 도구의 정확도를 측정하고 공개 리더보드로 게시하는 중립 벤치마크입니다."
+    "message": "실제 빌드 결과에서 도출한 정답 데이터로 소프트웨어 구성 분석(SCA, Software Composition Analysis) 도구의 정확도를 측정하고 공개 리더보드로 게시하는 중립 벤치마크입니다."
   },
   "theme.heading.copyLink": {
     "message": "링크 복사"
