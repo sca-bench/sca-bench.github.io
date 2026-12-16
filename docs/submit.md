@@ -10,7 +10,7 @@ There are two paths. Open source tools that anyone can rerun join the public rep
 
 ## Open source tools
 
-If your tool emits CycloneDX JSON, no code is needed. Add one entry to `adapters/community-tools.json` in [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark) and open a pull request. If a pull request is hard for you, the "tool add request" issue template accepts the same information.
+If your tool emits CycloneDX JSON, no code is needed. Add one entry to `adapters/community-tools.json` in [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark) and open a pull request. If a pull request is hard for you, the "Tool listing request" issue template accepts the same information.
 
 ```json
 {
@@ -45,15 +45,19 @@ Tools that do not emit CycloneDX, or that need special build preparation, need a
 
 For tools whose license or account terms make outside reruns hard, vendors run the tool themselves on the round's public fixtures and submit the raw outputs. The benchmark code scores them, and the result is published in a separate grade with a "Vendor self-reported, not independently reproduced" badge. The full rules are in [docs/vendor-submission.md](https://github.com/sca-bench/sca-benchmark/blob/main/docs/vendor-submission.md).
 
-### Step by step
+### The short way
 
-All commands run in a clone of [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark) after `npm install`.
+`npm run try` runs your tool, fills in the manifest, checks the files and builds one zip to attach. See [Evaluate your tool](./evaluate.md#putting-a-tool-on-the-leaderboard).
+
+### By hand
+
+Use these steps when you also submit results for container images, or run the tool in your own pipeline. All commands run in a clone of [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark) after `npm install`.
 
 1. Get the inputs of the current round: `npx tsx runner/cli.ts submission prepare <inputs>`. It writes every fixture input to `<inputs>/<fixture>/` (remote sources are downloaded and checked against their sha256; images are given as a reference pinned by sha256 hash) and an `inputs.json` with each input's kind, build target, scored axes and hash. `submission inputs --out inputs.json` writes only the list.
-2. Run your tool with one configuration on every fixture of the input kinds it supports. Save one raw output per fixture as `<submission>/raw/<fixture>.<anything>.json`, in CycloneDX JSON or SPDX 2.x JSON. Vulnerabilities are read only from CycloneDX.
+2. Run your tool on every fixture of the input kinds it supports, with one configuration per input kind. Save one raw output per fixture as `<submission>/raw/<fixture>.<anything>.json`, in CycloneDX JSON or SPDX 2.x JSON. Vulnerabilities are read only from CycloneDX.
 3. `npx tsx runner/cli.ts submission hash <submission>` creates `submission.json` with the sha256 of every raw. Fill in the remaining fields: tool, exact version, round, run date, environment, settings, axes, supported input kinds, vulnerability database date (for the vulnerability axis), contact, and the two confirmations `singleConfiguration` and `publicationConsent`.
 4. `npx tsx runner/cli.ts submission check <submission>` validates the manifest and the raws, lists missing fixtures and unparseable files, and prints a preview score table. It writes nothing.
-5. Open the "tool add request" issue with the submission directory (or a link) and the check output.
+5. Open a "Tool listing request" issue and attach the submission directory as a zip, or a link to it.
 
 The deadline is 30 days after the round's vulnerability database freeze. A fixture of a declared input kind without a raw scores 0, the same rule as for the tools we run.
 
