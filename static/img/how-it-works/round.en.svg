@@ -29,10 +29,10 @@
 <rect class="box" x="178" y="26" width="150" height="150" rx="10"/>
 <circle class="dot" cx="253.0" cy="46" r="11"/>
 <text class="n" x="253.0" y="51" text-anchor="middle">2</text>
-<text class="t" x="253.0" y="82" text-anchor="middle">Notify</text>
-<text class="s" x="253.0" y="106" text-anchor="middle">every tool's</text>
-<text class="s" x="253.0" y="125" text-anchor="middle">maintainers get the</text>
-<text class="s" x="253.0" y="144" text-anchor="middle">same plan</text>
+<text class="t" x="253.0" y="82" text-anchor="middle">Comments open</text>
+<text class="s" x="253.0" y="106" text-anchor="middle">anyone can comment</text>
+<text class="s" x="253.0" y="125" text-anchor="middle">on the test plan</text>
+<text class="s" x="253.0" y="144" text-anchor="middle">issue</text>
 <path class="arrow" d="M329,101.0 L338,101.0"/>
 <rect class="key" x="340" y="26" width="150" height="150" rx="10"/>
 <circle class="dot" cx="415.0" cy="46" r="11"/>
@@ -54,9 +54,9 @@
 <circle class="dot" cx="739.0" cy="46" r="11"/>
 <text class="n" x="739.0" y="51" text-anchor="middle">5</text>
 <text class="t" x="739.0" y="82" text-anchor="middle">Review</text>
-<text class="s" x="739.0" y="106" text-anchor="middle">14 days for</text>
-<text class="s" x="739.0" y="125" text-anchor="middle">maintainers and</text>
-<text class="s" x="739.0" y="144" text-anchor="middle">external reviewers</text>
+<text class="s" x="739.0" y="106" text-anchor="middle">draft results public,</text>
+<text class="s" x="739.0" y="125" text-anchor="middle">14 days for anyone</text>
+<text class="s" x="739.0" y="144" text-anchor="middle">to comment</text>
 <path class="arrow" d="M815,101.0 L824,101.0"/>
 <rect class="box" x="826" y="26" width="150" height="150" rx="10"/>
 <circle class="dot" cx="901.0" cy="46" r="11"/>
