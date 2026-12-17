@@ -60,15 +60,15 @@ npm run try -- "my-tool fs {src} -o {out}" --all --jar "my-tool jar {src} -o {ou
 
 ## Putting a tool on the leaderboard
 
-You do not need to submit anything to evaluate a tool. Submitting is for people who develop or maintain a tool and want it listed.
+You do not need to submit anything to evaluate a tool. Anyone can ask for an open source tool to be listed. Results for a tool that needs a license or an account can be submitted only by its vendor or someone the vendor has authorized.
 
 | Your tool | What to do |
 |---|---|
 | Open source, and anyone can run it from a command line | Open a PR that adds [one entry](./submit.md#open-source-tools). We run the tool, so you do not send results |
-| Needs a license or an account | Run with `--all`, then run `npm run try -- --submit`. It shows the deadline, asks a few questions, checks the files and builds `my-eval/submission.zip`. Attach it to a [new issue](https://github.com/sca-bench/sca-benchmark/issues/new?template=tool-add.md) |
+| Needs a license or an account | Run with `--all`, then run `npm run try -- --submit`. It asks a few questions, checks the files and builds `my-eval/submission.zip`. Attach it to a [new issue](https://github.com/sca-bench/sca-benchmark/issues/new?template=tool-add.md) |
 
 `--submit` sends nothing by itself. Projects of an input type your tool supports score 0 if their result is missing, which is why `--all` comes first. A submission needs CycloneDX or SPDX files, not CSV. Submitted scores and raw outputs are published and labeled as self-reported. The rules are in [Submit a tool](./submit.md).
 
-Submissions for the 2026-12 round, published on December 17, 2026, close on January 16, 2027. If you downloaded the benchmark before December 17, update it and run your tool again, because the projects and the database date changed.
+Submissions for the 2026-12 round, published on December 17, 2026, are open until the measurement of the next round starts. If you downloaded the benchmark before December 17, update it and run your tool again, because the projects and the database date changed.
 
 If you use a commercial tool but do not develop it, check its license before sharing results. Some licenses restrict publishing benchmark results.
