@@ -31,5 +31,7 @@ The benchmark is maintained in the open in [sca-bench/sca-benchmark](https://git
 
 ## Licenses
 
-- Benchmark code, ground truth and results: [Apache License 2.0](https://github.com/sca-bench/sca-benchmark/blob/main/LICENSE). Third-party software inside `fixtures/` (for example the BusyBox executable, Go modules built into binaries, and the Gradle Wrapper) is used only as benchmark input and keeps its own license, listed in the repository's NOTICE.
+- Benchmark code: [Apache License 2.0](https://github.com/sca-bench/sca-benchmark/blob/main/LICENSE).
+- Ground truth (`expected/`) and scoring results (`results/public/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit them as "SCA Bench (sca-bench)" with a link to the repository. Raw tool outputs and vendor-submitted files are not covered by either license and keep their own terms.
+- Third-party software inside `fixtures/` (for example the BusyBox executable, Go modules built into binaries, and the Gradle Wrapper) is used only as benchmark input and keeps its own license, listed in the repository's NOTICE.
 - This website: code under Apache-2.0, documentation under CC BY 4.0. Its design layer (styles, theme components and the home page layout) is adapted from the [Trusted OSS](https://trustedoss.github.io) website under the MIT license; see the site's [NOTICE](https://github.com/sca-bench/sca-bench.github.io/blob/main/NOTICE).
