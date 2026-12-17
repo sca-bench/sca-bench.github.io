@@ -31,5 +31,7 @@ SCA Bench 는 SCA 도구가 실제로 배포되는 소프트웨어의 구성을 
 
 ## 라이선스
 
-- 벤치마크 코드, 정답 데이터, 결과: [Apache License 2.0](https://github.com/sca-bench/sca-benchmark/blob/main/LICENSE). `fixtures/` 안의 제3자 소프트웨어(BusyBox 실행 파일, 바이너리에 들어간 Go 모듈, Gradle Wrapper 등)는 벤치마크 입력으로만 쓰며 각자의 원래 라이선스를 따릅니다. 목록은 저장소의 NOTICE 에 있습니다.
+- 벤치마크 코드: [Apache License 2.0](https://github.com/sca-bench/sca-benchmark/blob/main/LICENSE).
+- 정답 데이터(`expected/`)와 채점 결과(`results/public/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko). 다시 쓰거나 인용할 때는 "SCA Bench (sca-bench)"와 저장소 링크를 밝힙니다. 도구의 원시 출력과 개발사가 제출한 파일은 두 라이선스 어느 쪽에도 해당하지 않으며 각자의 조건을 따릅니다.
+- `fixtures/` 안의 제3자 소프트웨어(BusyBox 실행 파일, 바이너리에 들어간 Go 모듈, Gradle Wrapper 등)는 벤치마크 입력으로만 쓰며 각자의 원래 라이선스를 따릅니다. 목록은 저장소의 NOTICE 에 있습니다.
 - 이 웹사이트: 코드는 Apache-2.0, 문서는 CC BY 4.0 입니다. 디자인(스타일, 테마 구성 요소, 홈 화면 구성)은 [Trusted OSS](https://trustedoss.github.io) 웹사이트에서 MIT 라이선스로 가져와 고쳐 썼습니다. 자세한 내용은 사이트 저장소의 [NOTICE](https://github.com/sca-bench/sca-bench.github.io/blob/main/NOTICE)에 있습니다.
