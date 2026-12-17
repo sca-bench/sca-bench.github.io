@@ -25,6 +25,10 @@ SCA Bench 는 SCA 도구가 실제로 배포되는 소프트웨어의 구성을 
 
 벤치마크는 [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark) 에서 공개적으로 관리합니다. fixture, 정답, 채점의 변경은 PR 로 하고, CI 가 커밋된 점수와 보존된 원시 출력의 재채점 결과가 같은지 확인합니다. 이의 제기와 제안은 [기여 안내](./contributing.md)의 이슈 템플릿으로 공개 이슈에서 다룹니다. 메인테이너는 그 문서의 근거 기준으로 이의를 판정하고 판정 근거를 변경과 함께 남깁니다.
 
+## 발표 자료
+
+- 2026년 12월 17일, OpenChain KWG Tooling & Legal 31차 모임: [슬라이드](pathname:///slides/2026-12-17-kwg/index.html), [PDF](pathname:///slides/2026-12-17-kwg/sca-bench-2026-12-17-kwg.pdf). 슬라이드의 숫자는 2026년 12월 14일에 게시한 결과입니다.
+
 ## 라이선스
 
 - 벤치마크 코드, 정답 데이터, 결과: [Apache License 2.0](https://github.com/sca-bench/sca-benchmark/blob/main/LICENSE). `fixtures/` 안의 제3자 소프트웨어(BusyBox 실행 파일, 바이너리에 들어간 Go 모듈, Gradle Wrapper 등)는 벤치마크 입력으로만 쓰며 각자의 원래 라이선스를 따릅니다. 목록은 저장소의 NOTICE 에 있습니다.

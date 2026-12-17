@@ -25,6 +25,10 @@ The operator is a maintainer of OWASP BomLens, one of the measured tools. For th
 
 The benchmark is maintained in the open in [sca-bench/sca-benchmark](https://github.com/sca-bench/sca-benchmark). Changes to fixtures, ground truth and scoring go through pull requests, and CI checks that committed scores match a rescore of the preserved raw outputs. Disputes and proposals are handled in public issues, using the templates described in [Contributing](./contributing.md). The maintainers decide disputes by the evidence standard described there and record the reasoning with the change.
 
+## Talks
+
+- December 17, 2026, OpenChain KWG Tooling & Legal meeting 31 (in Korean): [slides](pathname:///slides/2026-12-17-kwg/index.html), [PDF](pathname:///slides/2026-12-17-kwg/sca-bench-2026-12-17-kwg.pdf). Numbers are from the results published on December 14, 2026.
+
 ## Licenses
 
 - Benchmark code, ground truth and results: [Apache License 2.0](https://github.com/sca-bench/sca-benchmark/blob/main/LICENSE). Third-party software inside `fixtures/` (for example the BusyBox executable, Go modules built into binaries, and the Gradle Wrapper) is used only as benchmark input and keeps its own license, listed in the repository's NOTICE.
