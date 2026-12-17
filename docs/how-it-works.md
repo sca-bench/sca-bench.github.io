@@ -48,7 +48,7 @@ Results are measured in rounds, once per quarter. Within a round, tool versions,
 2. Comments open: anyone can comment on the test plan issue. Individual notices to tool maintainers are planned to start in the second half of 2027.
 3. Measure: the vulnerability databases are frozen on one day, then each tool runs as a separate job on the standard GitHub runner (`ubuntu-latest`, `linux/amd64`). The workflow pins the rest of the environment as well, such as the JDK, the Android SDK image and warmed dependency caches, so that a rerun gives the same scores.
 4. Gate: the combined results are compared with the previous round. A cell that is empty or dropped sharply cannot be published until the cause is recorded, for example a tool change or an environment failure.
-5. Review: the draft results are public, and anyone can comment for 14 days.
+5. Review: the draft results are public, and anyone can comment for 14 days. This step is skipped during the startup period, until the benchmark is better known. Disputes are accepted at any time after publication.
 6. Publish: the leaderboard, the raw outputs, and the comments received with how each was handled.
 
 Each round adds new fixtures, published after the tool versions are fixed. Each tool's average on the existing fixtures is shown next to its average on the new ones, because a tool tuned to the public set may do much better on fixtures it has already seen. New fixtures can also be harder, so a gap is a reason to look closer, not proof. See [Rounds](./rounds.md) and the [governance](https://github.com/sca-bench/sca-benchmark/blob/main/GOVERNANCE.md) document.

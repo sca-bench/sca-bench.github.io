@@ -47,7 +47,7 @@ The <LeaderboardLink>leaderboard</LeaderboardLink> shows the latest round. Its r
 
 ### 2026-12
 
-These results replace the ones published on 2026-12-14, which were measured on an operator's laptop. Tool maintainers have not individually checked them.
+These results replace the ones published on 2026-12-14, which were measured on an operator's laptop. They were published on 2026-12-17 without a review period. Neither tool maintainers nor external reviewers have checked them. If you find a wrong ground truth, [open an issue](https://github.com/sca-bench/sca-benchmark/issues/new/choose).
 
 - Measured on the standard GitHub runner for the first time ([run 49776238302](https://github.com/sca-bench/sca-benchmark/actions/runs/49776238302)). All five vulnerability databases were frozen on 2026-12-16.
 - Nine new fixtures: four real applications (bat, BookStack, Caddy, Saleor), four uber JARs and one Maven project whose dependency embeds other libraries.

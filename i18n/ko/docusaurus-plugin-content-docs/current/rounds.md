@@ -47,7 +47,7 @@ sidebar_position: 6
 
 ### 2026-12
 
-운영자의 노트북에서 측정해 2026-12-14 에 게시한 결과를 이 결과로 대신합니다. 도구 메인테이너가 개별적으로 확인한 결과는 아닙니다.
+운영자의 노트북에서 측정해 2026-12-14 에 게시한 결과를 이 결과로 대신합니다. 2026-12-17 에 검토 기간 없이 게시했으며, 도구 메인테이너와 외부 검토자가 확인한 결과는 아닙니다. 틀린 정답을 찾으면 [이슈](https://github.com/sca-bench/sca-benchmark/issues/new/choose)로 알려 주세요.
 
 - 처음으로 표준 GitHub 러너에서 측정했습니다([실행 49776238302](https://github.com/sca-bench/sca-benchmark/actions/runs/49776238302)). 취약점 DB 5종을 모두 2026-12-16 에 동결했습니다.
 - 새 fixture 는 9종입니다. 실제 애플리케이션 4종(bat, BookStack, Caddy, Saleor), uber JAR 4종, 다른 라이브러리를 내장한 의존성을 쓰는 Maven 프로젝트 1종입니다.
