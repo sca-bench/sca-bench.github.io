@@ -27,7 +27,7 @@ SCA Bench 는 SCA 도구가 실제로 배포되는 소프트웨어의 구성을 
 
 ## 발표 자료
 
-- 2026년 12월 17일, OpenChain KWG Tooling & Legal 31차 모임: [슬라이드](pathname:///slides/2026-12-17-kwg/index.html), [PDF](pathname:///slides/2026-12-17-kwg/sca-bench-2026-12-17-kwg.pdf). 슬라이드의 숫자는 2026년 12월 14일에 게시한 결과입니다.
+- 2026년 12월 17일, OpenChain KWG Tooling & Legal 31차 모임: [슬라이드](pathname:///slides/2026-12-17-kwg/index.html), [PDF](pathname:///slides/2026-12-17-kwg/sca-bench-2026-12-17-kwg.pdf). 슬라이드의 숫자는 2026년 12월 14일에 게시한 결과입니다. 결과 제출 기간은 발표 뒤에 바뀌었으니 [도구 제출](./submit.md)을 참고해 주세요.
 
 ## 라이선스
 

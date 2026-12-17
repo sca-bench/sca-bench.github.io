@@ -27,7 +27,7 @@ The benchmark is maintained in the open in [sca-bench/sca-benchmark](https://git
 
 ## Talks
 
-- December 17, 2026, OpenChain KWG Tooling & Legal meeting 31 (in Korean): [slides](pathname:///slides/2026-12-17-kwg/index.html), [PDF](pathname:///slides/2026-12-17-kwg/sca-bench-2026-12-17-kwg.pdf). Numbers are from the results published on December 14, 2026.
+- December 17, 2026, OpenChain KWG Tooling & Legal meeting 31 (in Korean): [slides](pathname:///slides/2026-12-17-kwg/index.html), [PDF](pathname:///slides/2026-12-17-kwg/sca-bench-2026-12-17-kwg.pdf). Numbers are from the results published on December 14, 2026. The submission period has changed since the talk; see [Submit your tool](./submit.md).
 
 ## Licenses
 
