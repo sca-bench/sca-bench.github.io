@@ -59,7 +59,7 @@ Use these steps when you also submit results for container images, or run the to
 4. `npx tsx runner/cli.ts submission check <submission>` validates the manifest and the raws, lists missing fixtures and unparseable files, and prints a preview score table. It writes nothing.
 5. Open a "Tool listing request" issue and attach the submission directory as a zip, or a link to it.
 
-The deadline is 30 days after the round's vulnerability database freeze. A fixture of a declared input kind without a raw scores 0, the same rule as for the tools we run.
+The deadline is 30 days after the round's results are published. A fixture of a declared input kind without a raw scores 0, the same rule as for the tools we run.
 
 ### Verification and publication
 
