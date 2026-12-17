@@ -48,6 +48,14 @@ with their original licenses.
    Copyright Adobe (http://www.adobe.com/), with Reserved Font Name "Source"
    License: SIL Open Font License 1.1 (https://openfontlicense.org)
 
+3. Fonts embedded in the talk slides (static/slides/)
+   Inter, Copyright The Inter Project Authors (https://github.com/rsms/inter)
+   JetBrains Mono, Copyright The JetBrains Mono Project Authors
+   (https://github.com/JetBrains/JetBrainsMono)
+   Pretendard, Copyright Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+   with Reserved Font Name Pretendard
+   License: SIL Open Font License 1.1 (https://openfontlicense.org)
+
 Fonts installed as npm dependencies (Roboto and Roboto Mono through
 @fontsource, Pretendard) are distributed under their own licenses (Apache-2.0
 and SIL Open Font License 1.1) as stated in their packages.
