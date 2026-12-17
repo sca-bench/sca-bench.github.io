@@ -33,7 +33,7 @@ SCA Bench 는 그 정답을 제공합니다. SBOM(Software Bill of Materials)은
 
 ## 현재 상태
 
-최근 회차는 2026-12 이고, 취약점 DB 스냅샷은 2026-12-13 에 동결했습니다. fixture 45종(소스 36, 컨테이너 이미지 3, 바이너리 4, 펌웨어 2)과 오픈소스 도구 10종(syft, cdxgen, trivy, bomlens, osv-scanner, grype, dependency-check, osv-scalibr, scancode, ort)을 측정했고, 그중 7종은 취약점 정답이 완전합니다. 회차별 고정 조건은 [측정 회차](./rounds.md)에 있습니다.
+최근 회차는 2026-12 이고, 취약점 DB 스냅샷은 2026-12-16 에 동결했습니다. fixture 54종(소스 41, 컨테이너 이미지 3, 바이너리 8, 펌웨어 2)과 오픈소스 도구 10종(syft, cdxgen, trivy, bomlens, osv-scanner, grype, dependency-check, osv-scalibr, scancode, ort)을 측정했고, 그중 12종은 취약점 정답이 완전합니다. 회차별 고정 조건은 [측정 회차](./rounds.md)에 있습니다.
 
 ## 어디서부터 볼까요
 

@@ -24,7 +24,7 @@ sidebar_position: 6
 
 | 회차 | DB 스냅샷 | fixture | 버전 선정 규칙 |
 |---|---|---|---|
-| 2026-12 | 2026-12-13 | 45 | 스냅샷 날짜 기준 최신 정식 릴리스 |
+| 2026-12 | 2026-12-16 | 54 | 스냅샷 날짜 기준 최신 정식 릴리스 |
 | 2026-11 | 2026-11-14 | 38 | 스냅샷 날짜 기준 최신 정식 릴리스 |
 | 2026-10 | 2026-10-14 | 31 | 2026-10-15 기준 최신 정식 릴리스(이전 회차의 14일 규칙에 대한 예외) |
 
@@ -37,22 +37,29 @@ sidebar_position: 6
 | trivy | 0.76.0 | 0.76.2 | 0.77.0 |
 | osv-scanner | 2.7.0 | 2.7.1 | 2.7.1 |
 | osv-scalibr | 0.5.3 | 0.5.3 | 0.5.4 |
-| cdxgen | 13.4.0 | 13.7.0 | 13.9.0 |
+| cdxgen | 13.4.0 | 13.7.0 | 13.10.0 |
 | ort | 96.0.0 | 99.0.0 | 101.0.0 |
-| dependency-check | 13.0.0 | 13.0.0 | 13.0.0 |
-| bomlens | 1.13.4 | 1.15.0 | 1.15.13 |
+| dependency-check | 13.0.0 | 13.0.0 | 13.1.0 |
+| bomlens | 1.13.4 | 1.15.0 | 1.15.16 |
 | scancode | 32.5.0 | 32.5.0 | 33.0.0 |
 
 ## 회차별 기록
 
 ### 2026-12
 
-- grype 와 trivy DB 는 2026-12-12 에 빌드된 것입니다. dependency-check 는 스냅샷 당일 NVD 데이터를 전부 받았습니다.
-- 모든 공개 fixture 가 목적, lockfile 상태, 도출 방법, 검토 기록을 갖췄고, 테스트가 이를 검사합니다.
-- 취약점 정답이 완전한 fixture 를 새로 넣었습니다: maven-vuln-pinned, py-vuln-pinned, npm-vuln-transitive.
-- image-debian-backport 에 적용 CVE 13건(glibc, OpenSSL)을 보태 69건에서 82건이 됐습니다. 다른 완전 fixture 는 바뀌지 않았습니다.
-- 스캔 대상 자신을 채점에서 빼고, 라이선스 누락 수를 따로 보여 주기 시작했습니다(`licenseMissing`).
+운영자의 노트북에서 측정해 2026-12-14 에 게시한 결과를 이 결과로 대신합니다. 2026-12-17 에 검토 기간 없이 게시했으며, 도구 메인테이너와 외부 검토자가 확인한 결과는 아닙니다. 틀린 정답을 찾으면 [이슈](https://github.com/sca-bench/sca-benchmark/issues/new/choose)로 알려 주세요.
+
+- 처음으로 표준 GitHub 러너에서 측정했습니다([실행 49776238302](https://github.com/sca-bench/sca-benchmark/actions/runs/49776238302)). 취약점 DB 5종을 모두 2026-12-16 에 동결했습니다.
+- 새 fixture 는 9종입니다. 실제 애플리케이션 4종(bat, BookStack, Caddy, Saleor), uber JAR 4종, 다른 라이브러리를 내장한 의존성을 쓰는 Maven 프로젝트 1종입니다.
+- 정답 변경: npm-vuln-transitive 에 2026-12-15 에 공개된 CVE-2026-137201 을 더했고, go-midsize 에서 실행 파일에 코드가 남지 않는 모듈 4개를 뺐습니다.
+- grype 는 취약점이 있는 패키지만 출력하므로 컴포넌트를 더는 채점하지 않습니다.
+- 두 결과에 모두 있는 463칸 가운데 24칸에서 주요 지표가 달라졌습니다. 2026-12-14 결과에는 cdxgen, ORT, syft, osv-scalibr 의 fixture 6종과 dependency-check 의 2종도 빠져 있었습니다. 칸별 값과 원인은 [결과 요약](https://github.com/sca-bench/sca-benchmark/blob/main/reports/SUMMARY.md)에 있습니다.
+- 첫 실행은 파일을 옮기는 스크립트가 일부 fixture 의 실행 권한을 빠뜨려 쓰지 않았습니다. 채택한 실행에서는 ORT 와 dependency-check 가 Maven, Gradle fixture 에 빈 결과를 내, 같은 커밋과 DB 로 두 작업만 다시 실행했습니다.
+- 2026-12 의 첫 측정부터 모든 공개 fixture 가 목적, lockfile 상태, 도출 방법, 검토 기록을 갖췄고, 스캔 대상 자신은 채점하지 않으며, 라이선스 누락 수를 따로 보여 줍니다(`licenseMissing`).
+- 소스 fixture 의 컴포넌트 F1 평균은 기존 30종에서 BomLens 0.99, trivy 0.53 이고, 새로 넣은 5종에서는 BomLens 0.77, trivy 0.84 입니다. 나머지 도구는 결과 요약에 있습니다.
 - cve-bin-tool 은 어댑터를 만들었지만 NVD 에서 취약점 DB 를 만들지 못해 측정하지 않았습니다.
+
+정정: 2026-10, 2026-11 회차와 2026-12-14 결과에서 trivy 의 go-reach-called-bin 점수(호출 취약점 유지 0)는 틀렸습니다. Go 바이너리를 읽는 `rootfs` 대신 `fs` 대상으로 trivy 를 실행한 벤치마크의 오류이며, trivy 의 결함이 아닙니다. 바로잡은 점수는 1.00 입니다.
 
 ### 2026-11
 

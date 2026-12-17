@@ -33,7 +33,7 @@ See [Scoring metrics](./scoring.md) for the exact rules.
 
 ## Current status
 
-The latest round is 2026-12, with a vulnerability database snapshot taken on 2026-12-13. It covers 45 fixtures (36 source, 3 container image, 4 binary, 2 firmware) and 10 open source tools: syft, cdxgen, trivy, bomlens, osv-scanner, grype, dependency-check, osv-scalibr, scancode and ort. Seven fixtures have complete vulnerability ground truth. See [Rounds](./rounds.md) for the fixed conditions of each round.
+The latest round is 2026-12, with a vulnerability database snapshot taken on 2026-12-16. It covers 54 fixtures (41 source, 3 container image, 8 binary, 2 firmware) and 10 open source tools: syft, cdxgen, trivy, bomlens, osv-scanner, grype, dependency-check, osv-scalibr, scancode and ort. Twelve fixtures have complete vulnerability ground truth. See [Rounds](./rounds.md) for the fixed conditions of each round.
 
 ## Where to go next
 

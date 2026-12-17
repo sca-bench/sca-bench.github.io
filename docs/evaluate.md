@@ -69,6 +69,6 @@ You do not need to submit anything to evaluate a tool. Submitting is for people 
 
 `--submit` sends nothing by itself. Projects of an input type your tool supports score 0 if their result is missing, which is why `--all` comes first. A submission needs CycloneDX or SPDX files, not CSV. Submitted scores and raw outputs are published and labeled as self-reported. The rules are in [Submit a tool](./submit.md).
 
-The 2026-12 round is being measured again and its results are under review until December 30, 2026. Please submit after the new results are published, because the projects and the database date change. You can evaluate your tool now.
+Submissions for the 2026-12 round, published on December 17, 2026, close on January 16, 2027. If you downloaded the benchmark before December 17, update it and run your tool again, because the projects and the database date changed.
 
 If you use a commercial tool but do not develop it, check its license before sharing results. Some licenses restrict publishing benchmark results.

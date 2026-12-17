@@ -22,9 +22,9 @@
 <circle class="dot" cx="91.0" cy="46" r="11"/>
 <text class="n" x="91.0" y="51" text-anchor="middle">1</text>
 <text class="t" x="91.0" y="82" text-anchor="middle">Test plan</text>
-<text class="s" x="91.0" y="106" text-anchor="middle">fixtures, versions,</text>
-<text class="s" x="91.0" y="125" text-anchor="middle">DB date and holdout</text>
-<text class="s" x="91.0" y="144" text-anchor="middle">hashes, as an issue</text>
+<text class="s" x="91.0" y="106" text-anchor="middle">fixtures, versions</text>
+<text class="s" x="91.0" y="125" text-anchor="middle">and DB date,</text>
+<text class="s" x="91.0" y="144" text-anchor="middle">as an issue</text>
 <path class="arrow" d="M167,101.0 L176,101.0"/>
 <rect class="box" x="178" y="26" width="150" height="150" rx="10"/>
 <circle class="dot" cx="253.0" cy="46" r="11"/>
@@ -54,9 +54,9 @@
 <circle class="dot" cx="739.0" cy="46" r="11"/>
 <text class="n" x="739.0" y="51" text-anchor="middle">5</text>
 <text class="t" x="739.0" y="82" text-anchor="middle">Review</text>
-<text class="s" x="739.0" y="106" text-anchor="middle">draft results public,</text>
-<text class="s" x="739.0" y="125" text-anchor="middle">14 days for anyone</text>
-<text class="s" x="739.0" y="144" text-anchor="middle">to comment</text>
+<text class="s" x="739.0" y="106" text-anchor="middle">14 days of comments</text>
+<text class="s" x="739.0" y="125" text-anchor="middle">on draft results</text>
+<text class="s" x="739.0" y="144" text-anchor="middle">(not started yet)</text>
 <path class="arrow" d="M815,101.0 L824,101.0"/>
 <rect class="box" x="826" y="26" width="150" height="150" rx="10"/>
 <circle class="dot" cx="901.0" cy="46" r="11"/>
@@ -67,6 +67,6 @@
 <text class="s" x="901.0" y="144" text-anchor="middle">and how handled</text>
 <text class="lbl" x="500.0" y="206" text-anchor="middle">Same pinned environment in every round: tool versions, JDK, SDK images, dependency caches</text>
 <rect class="side" x="16" y="232" width="968" height="72" rx="10"/>
-<text class="s" x="500.0" y="262" text-anchor="middle">Private validation fixtures: the same tools also run on fixtures kept private, and their average</text>
-<text class="s" x="500.0" y="282" text-anchor="middle">is compared with the public fixtures to catch tools tuned to the public set.</text>
+<text class="s" x="500.0" y="262" text-anchor="middle">Existing and new fixtures: each round adds new fixtures, and each tool's average on them</text>
+<text class="s" x="500.0" y="282" text-anchor="middle">is shown next to its average on the existing ones, to make tuning to the public set visible.</text>
 </svg>

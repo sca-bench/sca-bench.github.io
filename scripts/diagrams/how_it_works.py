@@ -158,28 +158,28 @@ ROUND = {
     "en": {
         "title": "How a round runs, from the test plan to publication",
         "steps": [
-            ("Test plan", ["fixtures, versions,", "DB date and holdout", "hashes, as an issue"]),
+            ("Test plan", ["fixtures, versions", "and DB date,", "as an issue"]),
             ("Comments open", ["anyone can comment", "on the test plan", "issue"]),
             ("Measure", ["DBs frozen, then 10", "tools on the standard", "GitHub runner"]),
             ("Gate", ["empty or dropped", "cells need a", "recorded decision"]),
-            ("Review", ["draft results public,", "14 days for anyone", "to comment"]),
+            ("Review", ["14 days of comments", "on draft results", "(not started yet)"]),
             ("Publish", ["leaderboard, raw", "outputs, comments", "and how handled"]),
         ],
         "env": "Same pinned environment in every round: tool versions, JDK, SDK images, dependency caches",
-        "side": ["Private validation fixtures: the same tools also run on fixtures kept private, and their average", "is compared with the public fixtures to catch tools tuned to the public set."],
+        "side": ["Existing and new fixtures: each round adds new fixtures, and each tool's average on them", "is shown next to its average on the existing ones, to make tuning to the public set visible."],
     },
     "ko": {
         "title": "회차 절차: 시험 계획 공개부터 게시까지",
         "steps": [
-            ("시험 계획 공개", ["fixture, 도구 버전,", "DB 동결일, 비공개 검증", "해시를 이슈로 공개"]),
+            ("시험 계획 공개", ["fixture, 도구 버전,", "DB 동결일을", "이슈로 공개"]),
             ("의견 접수", ["시험 계획 이슈에서", "누구나 의견을", "낼 수 있음"]),
             ("측정", ["DB 를 동결하고", "표준 GitHub 러너에서", "도구 10종 실행"]),
             ("게시 전 점검", ["비거나 급감한 칸은", "판정을 기록해야", "다음 단계로"]),
-            ("검토", ["초안 결과를 공개하고", "14일 동안", "의견을 받음"]),
+            ("검토", ["초안 결과에 14일간", "의견을 받음", "(운영 초기에는 생략)"]),
             ("게시", ["리더보드, 원시 출력,", "받은 의견과", "처리 결과"]),
         ],
         "env": "회차마다 같은 고정 환경: 도구 버전, JDK, SDK 이미지, 의존성 캐시",
-        "side": ["비공개 검증 fixture: 같은 도구를 공개하지 않은 fixture 에도 실행해 공개 fixture 평균과", "비교한다. 공개 fixture 에만 맞춘 도구를 가려낸다."],
+        "side": ["기존 fixture 와 새 fixture: 회차마다 새 fixture 를 넣고, 도구별로 기존 fixture 평균과", "새 fixture 평균을 나란히 보여 공개 세트에 맞춘 조정을 드러낸다."],
     },
 }
 
@@ -203,7 +203,7 @@ def round_(lang: str) -> str:
             body.append(f'<path class="arrow" d="M{x + bw + 1},{y0 + bh / 2} L{xs[i + 1] - 2},{y0 + bh / 2}"/>')
     # 측정과 점검 아래 고정 환경 설명
     body.append(text(W / 2, y0 + bh + 30, d["env"], "lbl"))
-    # 비공개 검증 확인(점선)
+    # 기존 fixture 와 새 fixture 비교(점선)
     sy = y0 + bh + 56
     body.append(f'<rect class="side" x="{x0}" y="{sy}" width="{W - 2 * x0}" height="72" rx="10"/>')
     for j, line in enumerate(d["side"]):

@@ -41,4 +41,4 @@ sidebar_position: 9
 ## 운영
 
 - 회차마다 취약점 DB 스냅샷을 갱신하고, 그 전에 취약점 정답이 완전한 fixture 를 다시 확인합니다.
-- 새 fixture 유형에 맞춰 비공개 검증 fixture 를 함께 늘립니다.
+- 회차마다 새 유형의 공개 fixture 를 넣어 기존 fixture 와 비교합니다.

@@ -49,7 +49,7 @@ Vulnerability ground truth is marked complete (`vulnComplete`) only when it list
 
 Vulnerability tools ship their own databases, which by default are current as of the run. If a new CVE is added after the ground truth was curated, precision drops for no real reason. Past databases generally cannot be reconstructed, so the benchmark freezes the databases of all vulnerability tools (grype, trivy, osv-scanner and dependency-check) on the same day and reuses that snapshot for the whole round.
 
-Each new snapshot follows the same order: freeze into a new directory, recheck the complete vulnerability fixtures against it (adding newly applicable CVEs and updating `dbSnapshot`), remeasure, then record the round. bomlens matches vulnerabilities with the Trivy inside its own container image. It is given a copy of the same frozen Trivy database that trivy reads, with database updates turned off, so the two match against the same data. Its Go vulnerability database is frozen with the snapshot from round 2027 onward; in round 2026-12 it was the one bundled in the bomlens 1.15.13 image, released the day before the snapshot.
+Each new snapshot follows the same order: freeze into a new directory, recheck the complete vulnerability fixtures against it (adding newly applicable CVEs and updating `dbSnapshot`), remeasure, then record the round. bomlens matches vulnerabilities with the Trivy inside its own container image. It is given a copy of the same frozen Trivy database that trivy reads, with database updates turned off, so the two match against the same data. Its Go vulnerability database is frozen with the snapshot since the 2026-12 round; earlier rounds used the one bundled in the bomlens image.
 
 ## Tool version pinning
 
