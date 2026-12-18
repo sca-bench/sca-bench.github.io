@@ -61,6 +61,12 @@ These results replace the ones published on 2026-12-14, which were measured on a
 
 Correction: trivy's score on go-reach-called-bin (called vulnerabilities kept, 0) was wrong in rounds 2026-10 and 2026-11 and in the 2026-12-14 results. The benchmark ran trivy with the `fs` target, which does not read Go binaries, instead of `rootfs`. This was our error, not a trivy defect. The corrected score is 1.00.
 
+Corrections of 2026-12-18 ([#31](https://github.com/sca-bench/sca-benchmark/pull/31)): an audit of all ten tools for errors on our side changed 18 cells. Tool limits and settings that belong to the recommended profile were left as they are.
+
+- Scoring, from the kept raw output: Go module names are now compared case-insensitively, as the purl spec lowercases them (app-caddy component recall 0.948 to 1 for bomlens, cdxgen, dependency-check, ORT, OSV-SCALIBR and trivy). osv-scanner OS packages are named by the installed package (container-image 0.48 to 1, image-debian-backport 0.67 to 1). The app-bat ground truth gained the alias RUSTSEC-2026-0486 (osv-scanner vulnerability recall 0 to 1). cdxgen's model format names are recognized (aibom format accuracy 0.5 to 1).
+- Execution, remeasured with the same databases ([run 50301530225](https://github.com/sca-bench/sca-benchmark/actions/runs/50301530225)): trivy no longer gets a Go module cache that only some fixtures had, so its license match on go-mod, go-midsize and go-vuln-subpackage goes from 1 to 0 and on app-caddy from 0.032 to 0. dependency-check now turns off Cargo Audit and PNPM Audit, which failed silently for lack of `cargo-audit` and `pnpm`. Its scores did not change.
+- Not changed: ORT and cdxgen still score 0 on gradle-wrapper-legacy. That fixture measures whether a tool picks the JDK the Gradle wrapper needs.
+
 ### 2026-11
 
 - The version rule changed to the latest stable release as of the snapshot date.
