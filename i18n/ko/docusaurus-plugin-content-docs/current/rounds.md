@@ -61,6 +61,12 @@ sidebar_position: 6
 
 정정: 2026-10, 2026-11 회차와 2026-12-14 결과에서 trivy 의 go-reach-called-bin 점수(호출 취약점 유지 0)는 틀렸습니다. Go 바이너리를 읽는 `rootfs` 대신 `fs` 대상으로 trivy 를 실행한 벤치마크의 오류이며, trivy 의 결함이 아닙니다. 바로잡은 점수는 1.00 입니다.
 
+2026-12-18 정정([#31](https://github.com/sca-bench/sca-benchmark/pull/31)): 도구 10종 전체에서 벤치마크 쪽 오류를 점검해 18칸을 바로잡았습니다. 도구의 한계와 권장 설정 프로필에 속하는 설정은 그대로 두었습니다.
+
+- 채점(보존된 원시 출력으로 재채점): purl 명세가 Go 모듈 이름을 소문자로 쓰게 하므로 대소문자를 가리지 않고 비교합니다(app-caddy 컴포넌트 재현율이 bomlens, cdxgen, dependency-check, ORT, OSV-SCALIBR, trivy 에서 0.948 에서 1). osv-scanner 의 OS 패키지는 설치된 패키지 이름으로 셉니다(container-image 0.48 에서 1, image-debian-backport 0.67 에서 1). app-bat 정답에 별칭 RUSTSEC-2026-0486 을 더했습니다(osv-scanner 취약점 재현율 0 에서 1). cdxgen 의 모델 형식 이름을 인식합니다(aibom 형식 정확도 0.5 에서 1).
+- 실행(같은 DB 로 재측정, [실행 50301530225](https://github.com/sca-bench/sca-benchmark/actions/runs/50301530225)): trivy 에 일부 fixture 에만 있던 Go 모듈 캐시를 주지 않아, 라이선스 일치율이 go-mod, go-midsize, go-vuln-subpackage 에서 1 에서 0, app-caddy 에서 0.032 에서 0 이 됐습니다. dependency-check 는 `cargo-audit`, `pnpm` 이 없어 조용히 실패하던 Cargo Audit, PNPM Audit 를 끕니다. 점수는 바뀌지 않았습니다.
+- 바꾸지 않은 것: gradle-wrapper-legacy 에서 ORT 와 cdxgen 은 여전히 0 입니다. 이 fixture 는 도구가 Gradle wrapper 에 맞는 JDK 를 고르는지 재기 때문입니다.
+
 ### 2026-11
 
 - 버전 선정 규칙을 스냅샷 날짜 기준 최신 정식 릴리스로 바꿨습니다.
