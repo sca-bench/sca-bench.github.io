@@ -67,6 +67,8 @@ Corrections of 2026-12-18 ([#31](https://github.com/sca-bench/sca-benchmark/pull
 - Execution, remeasured with the same databases ([run 50301530225](https://github.com/sca-bench/sca-benchmark/actions/runs/50301530225)): trivy no longer gets a Go module cache that only some fixtures had, so its license match on go-mod, go-midsize and go-vuln-subpackage goes from 1 to 0 and on app-caddy from 0.032 to 0. dependency-check now turns off Cargo Audit and PNPM Audit, which failed silently for lack of `cargo-audit` and `pnpm`. Its scores did not change.
 - Not changed: ORT and cdxgen still score 0 on gradle-wrapper-legacy. That fixture measures whether a tool picks the JDK the Gradle wrapper needs.
 
+Corrections of 2026-12-20 ([#33](https://github.com/sca-bench/sca-benchmark/pull/33)): the scanned project itself is now left out of scoring whatever purl type a tool gives it. ORT reports projects as pkg:gradle, pkg:pnpm and pkg:gomod, which did not match the project entries in the ground truth and counted as false positives. Precision changes in 8 ORT cells, 3 OSV-SCALIBR cells and 1 syft cell (for example ORT on pnpm-workspace 0.5 to 0.75 and on go-vuln-subpackage 0.833 to 1). The tool settings page now states how ORT is run: the analyzer and the CycloneDX reporter only, with no repository configuration.
+
 ### 2026-11
 
 - The version rule changed to the latest stable release as of the snapshot date.

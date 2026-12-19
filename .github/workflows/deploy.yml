@@ -33,7 +33,7 @@ jobs:
           repository: sca-bench/sca-benchmark
           # The published round, not main: main can hold results that are still
           # under review. Move this to the publication commit of each round.
-          ref: 562ff2c92aba403133de96df658d143af9e5b097  # 2026-12 round with the corrections of 2026-12-18 (#31, #32)
+          ref: 2c7a0837f4e2fc122c15dfd55ba43cad3194d0b4  # 2026-12 round with the corrections of 2026-12-18 (#31, #32) and 2026-12-20 (#33)
           path: .leaderboard-src
 
       - name: Setup Node.js

@@ -67,6 +67,8 @@ sidebar_position: 6
 - 실행(같은 DB 로 재측정, [실행 50301530225](https://github.com/sca-bench/sca-benchmark/actions/runs/50301530225)): trivy 에 일부 fixture 에만 있던 Go 모듈 캐시를 주지 않아, 라이선스 일치율이 go-mod, go-midsize, go-vuln-subpackage 에서 1 에서 0, app-caddy 에서 0.032 에서 0 이 됐습니다. dependency-check 는 `cargo-audit`, `pnpm` 이 없어 조용히 실패하던 Cargo Audit, PNPM Audit 를 끕니다. 점수는 바뀌지 않았습니다.
 - 바꾸지 않은 것: gradle-wrapper-legacy 에서 ORT 와 cdxgen 은 여전히 0 입니다. 이 fixture 는 도구가 Gradle wrapper 에 맞는 JDK 를 고르는지 재기 때문입니다.
 
+2026-12-20 정정([#33](https://github.com/sca-bench/sca-benchmark/pull/33)): 도구가 스캔한 프로젝트 자신을 어떤 purl 타입으로 내든 채점에서 뺍니다. ORT 는 프로젝트를 pkg:gradle, pkg:pnpm, pkg:gomod 로 내서 정답의 프로젝트 항목과 맞지 않았고 과탐으로 세어졌습니다. ORT 8칸, OSV-SCALIBR 3칸, syft 1칸의 precision 이 바뀝니다(예: ORT 의 pnpm-workspace 0.5 에서 0.75, go-vuln-subpackage 0.833 에서 1). 도구 설정 문서에 ORT 의 실행 방식(analyzer 와 CycloneDX 리포터만, 저장소 설정 없음)도 적었습니다.
+
 ### 2026-11
 
 - 버전 선정 규칙을 스냅샷 날짜 기준 최신 정식 릴리스로 바꿨습니다.
