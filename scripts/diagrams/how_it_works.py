@@ -117,7 +117,7 @@ ITEMS = {
             ("Vulnerabilities", [["Vulnerable versions and", "one-day DB snapshot"], ["CVE identifiers", "and their aliases"], ["recall, precision (complete", "truth only), remediation"]]),
             ("Reachability", [["Same module, called", "and not called"], ["VEX verdict per CVE", "(affected or not)"], ["called kept,", "uncalled filtered"]]),
         ],
-        "note": "SBOM quality (CISA 2026 minimum elements) has its own table and is not part of the overall score.",
+        "note": "SBOM quality (CISA 2026 minimum elements) is not scored against ground truth and has its own table.",
     },
     "ko": {
         "title": "평가 항목: 항목마다 고정하는 것, 비교하는 것, 지표",
@@ -128,7 +128,7 @@ ITEMS = {
             ("취약점", [["취약 버전과 같은 날", "동결한 DB 스냅샷"], ["CVE 식별자와", "별칭"], ["recall, precision(완전한", "정답만), 대응율"]]),
             ("도달성", [["같은 모듈을 호출하는", "경우와 안 하는 경우"], ["CVE 별 VEX 판정", "(affected 여부)"], ["호출 유지율,", "미호출 제외율"]]),
         ],
-        "note": "SBOM 품질(CISA 2026 최소 요소)은 별도 표로 보이고 종합 점수에는 넣지 않는다.",
+        "note": "SBOM 품질(CISA 2026 최소 요소)은 정답과 대조하지 않으며 별도 표로 보인다.",
     },
 }
 
