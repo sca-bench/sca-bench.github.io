@@ -36,7 +36,7 @@ SBOM generators that do not match vulnerabilities are not scored on this axis.
 
 ## SBOM quality {#sbom-quality}
 
-This axis checks how well a tool's CycloneDX output fills the data fields of the CISA "2026 Minimum Elements for a Software Bill of Materials" (version 2.1, 2026-07-29). It does not compare against ground truth, so it stays out of the overall score and appears in its own table. It is computed from the preserved raw outputs.
+This axis checks how well a tool's CycloneDX output fills the data fields of the CISA "2026 Minimum Elements for a Software Bill of Materials" (version 2.1, 2026-07-29). It does not compare against ground truth, so it is kept apart from the ground truth axes and appears in its own table. It is computed from the preserved raw outputs.
 
 | CISA field | CycloneDX 1.6 location |
 |---|---|
@@ -54,7 +54,7 @@ This axis checks how well a tool's CycloneDX output fills the data fields of the
 | Name, Version | `components[].name`, `version` |
 | Dependency Relationship | `dependencies[]` |
 
-CISA does not publish a mapping per format, so this mapping is the benchmark's own. The root component and file entries are excluded. The overall value is the average of 16 items. Only presence is checked; whether the values are right is what the other axes measure.
+CISA does not publish a mapping per format, so this mapping is the benchmark's own. The root component and file entries are excluded. The Overall value in the SBOM quality table is the average of these 16 items. Only presence is checked; whether the values are right is what the other axes measure.
 
 ## Reachability {#reachability}
 
@@ -69,9 +69,9 @@ A vulnerable version may be present while the affected function is never called,
 
 The `aibom-model-files` fixture follows the model and security property clusters of the G7 "Software Bill of Materials for AI: Minimum Elements" (2026-05). Metrics are model detection, format identification, detection of unsafe serialization (files that execute code when loaded), and precision of the unsafe flag.
 
-## Aggregation
+## Aggregation and ranking
 
-A category's overall score is the mean of axis means: each axis (components, licenses, vulnerabilities, remediation) is averaged over the fixtures that measure it, then the axis averages are averaged with equal weight. The number of fixtures per axis reflects how far the benchmark has reached, not tool quality, so an axis with many fixtures should not dominate.
+Each axis column of a category table is the average over the fixtures that measure that axis. Since 2026-12-20 the leaderboard has no overall score that averages these columns. Before that, a category's overall score was the equal-weight average of the axis averages a tool had. Tools have values in different columns (a generator has no vulnerability column, a matcher has no license column), so the overall scores covered different axes and could not be compared between tools. In addition, reachability and AI model files would average columns that measure different things, and in a category with one column the overall score equals that column. A table is sorted by its first column (components in Dependencies), and each column is ranked on its own. The Overall value in the [SBOM quality](#sbom-quality) table remains: it is the average of 16 field items, not a score against ground truth.
 
 A cell that a fixture does not measure is left out of the denominator. A cell that should have a result but has none counts as 0, so what a tool cannot do is not hidden from the average.
 

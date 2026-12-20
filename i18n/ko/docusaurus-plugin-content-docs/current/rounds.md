@@ -69,6 +69,8 @@ sidebar_position: 6
 
 2026-12-20 정정([#33](https://github.com/sca-bench/sca-benchmark/pull/33)): 도구가 스캔한 프로젝트 자신을 어떤 purl 타입으로 내든 채점에서 뺍니다. ORT 는 프로젝트를 pkg:gradle, pkg:pnpm, pkg:gomod 로 내서 정답의 프로젝트 항목과 맞지 않았고 과탐으로 세어졌습니다. ORT 8칸, OSV-SCALIBR 3칸, syft 1칸의 precision 이 바뀝니다(예: ORT 의 pnpm-workspace 0.5 에서 0.75, go-vuln-subpackage 0.833 에서 1). 도구 설정 문서에 ORT 의 실행 방식(analyzer 와 CycloneDX 리포터만, 저장소 설정 없음)도 적었습니다.
 
+2026-12-20 변경([#34](https://github.com/sca-bench/sca-benchmark/pull/34), [#35](https://github.com/sca-bench/sca-benchmark/pull/35)): 카테고리 표에서 종합 열을 없앴습니다. 도구마다 값이 있는 열의 수가 달라 열 평균을 도구끼리 비교할 수 없기 때문이며, 순위는 열마다 따로 봅니다([채점](./scoring.md) 참고). 라이선스 규칙은 `AND` 와 `OR` 를 구분하고 AGPL 을 GPL 과 나눕니다. 재채점에서 바뀐 점수는 없습니다. 도달성 평가 항목의 대상 도구를 설명하는 문구를 fixture 의 `tools` 목록에 맞췄으며, 점수는 바뀌지 않았습니다.
+
 ### 2026-11
 
 - 버전 선정 규칙을 스냅샷 날짜 기준 최신 정식 릴리스로 바꿨습니다.

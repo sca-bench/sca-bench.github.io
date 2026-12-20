@@ -65,5 +65,5 @@
 <text class="h" x="766" y="272" text-anchor="start">METRICS</text>
 <text class="s" x="766" y="294" text-anchor="start">called kept,</text>
 <text class="s" x="766" y="313" text-anchor="start">uncalled filtered</text>
-<text class="lbl" x="500.0" y="382" text-anchor="middle">SBOM quality (CISA 2026 minimum elements) has its own table and is not part of the overall score.</text>
+<text class="lbl" x="500.0" y="382" text-anchor="middle">SBOM quality (CISA 2026 minimum elements) is not scored against ground truth and has its own table.</text>
 </svg>

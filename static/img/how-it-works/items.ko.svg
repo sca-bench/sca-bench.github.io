@@ -64,5 +64,5 @@
 <text class="h" x="766" y="272" text-anchor="start">지표</text>
 <text class="s" x="766" y="294" text-anchor="start">호출 유지율,</text>
 <text class="s" x="766" y="313" text-anchor="start">미호출 제외율</text>
-<text class="lbl" x="500.0" y="382" text-anchor="middle">SBOM 품질(CISA 2026 최소 요소)은 별도 표로 보이고 종합 점수에는 넣지 않는다.</text>
+<text class="lbl" x="500.0" y="382" text-anchor="middle">SBOM 품질(CISA 2026 최소 요소)은 정답과 대조하지 않으며 별도 표로 보인다.</text>
 </svg>
