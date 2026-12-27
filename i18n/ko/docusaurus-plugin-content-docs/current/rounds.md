@@ -53,10 +53,10 @@ sidebar_position: 6
 - 새 fixture 는 9종입니다. 실제 애플리케이션 4종(bat, BookStack, Caddy, Saleor), uber JAR 4종, 다른 라이브러리를 내장한 의존성을 쓰는 Maven 프로젝트 1종입니다.
 - 정답 변경: npm-vuln-transitive 에 2026-12-15 에 공개된 CVE-2026-137201 을 더했고, go-midsize 에서 실행 파일에 코드가 남지 않는 모듈 4개를 뺐습니다.
 - grype 는 취약점이 있는 패키지만 출력하므로 컴포넌트를 더는 채점하지 않습니다.
-- 두 결과에 모두 있는 463칸 가운데 24칸에서 주요 지표가 달라졌습니다. 2026-12-14 결과에는 cdxgen, ORT, syft, osv-scalibr 의 fixture 6종과 dependency-check 의 2종도 빠져 있었습니다. 칸별 값과 원인은 [결과 요약](https://github.com/sca-bench/sca-benchmark/blob/main/reports/SUMMARY.md)에 있습니다.
+- 두 결과에 모두 있는 463칸 가운데 35칸에서 주요 지표가 달라졌습니다. 2026-12-14 결과에는 cdxgen, ORT, syft, osv-scalibr 의 fixture 6종과 dependency-check 의 2종도 빠져 있었습니다. 칸별 값과 원인은 [결과 요약](https://github.com/sca-bench/sca-benchmark/blob/main/reports/SUMMARY.md)에 있습니다.
 - 첫 실행은 파일을 옮기는 스크립트가 일부 fixture 의 실행 권한을 빠뜨려 쓰지 않았습니다. 채택한 실행에서는 ORT 와 dependency-check 가 Maven, Gradle fixture 에 빈 결과를 내, 같은 커밋과 DB 로 두 작업만 다시 실행했습니다.
 - 2026-12 의 첫 측정부터 모든 공개 fixture 가 목적, lockfile 상태, 도출 방법, 검토 기록을 갖췄고, 스캔 대상 자신은 채점하지 않으며, 라이선스 누락 수를 따로 보여 줍니다(`licenseMissing`).
-- 소스 fixture 의 컴포넌트 F1 평균은 기존 30종에서 BomLens 0.99, trivy 0.53 이고, 새로 넣은 5종에서는 BomLens 0.77, trivy 0.84 입니다. 나머지 도구는 결과 요약에 있습니다.
+- 소스 fixture 의 컴포넌트 F1 평균은 기존 30종에서 BomLens 0.99, trivy 0.53 이고, 새로 넣은 5종에서는 BomLens 0.78, trivy 0.85 입니다. 나머지 도구는 결과 요약에 있습니다.
 - cve-bin-tool 은 어댑터를 만들었지만 NVD 에서 취약점 DB 를 만들지 못해 측정하지 않았습니다.
 
 정정: 2026-10, 2026-11 회차와 2026-12-14 결과에서 trivy 의 go-reach-called-bin 점수(호출 취약점 유지 0)는 틀렸습니다. Go 바이너리를 읽는 `rootfs` 대신 `fs` 대상으로 trivy 를 실행한 벤치마크의 오류이며, trivy 의 결함이 아닙니다. 바로잡은 점수는 1.00 입니다.
@@ -70,6 +70,8 @@ sidebar_position: 6
 2026-12-20 정정([#33](https://github.com/sca-bench/sca-benchmark/pull/33)): 도구가 스캔한 프로젝트 자신을 어떤 purl 타입으로 내든 채점에서 뺍니다. ORT 는 프로젝트를 pkg:gradle, pkg:pnpm, pkg:gomod 로 내서 정답의 프로젝트 항목과 맞지 않았고 과탐으로 세어졌습니다. ORT 8칸, OSV-SCALIBR 3칸, syft 1칸의 precision 이 바뀝니다(예: ORT 의 pnpm-workspace 0.5 에서 0.75, go-vuln-subpackage 0.833 에서 1). 도구 설정 문서에 ORT 의 실행 방식(analyzer 와 CycloneDX 리포터만, 저장소 설정 없음)도 적었습니다.
 
 2026-12-20 변경([#34](https://github.com/sca-bench/sca-benchmark/pull/34), [#35](https://github.com/sca-bench/sca-benchmark/pull/35)): 카테고리 표에서 종합 열을 없앴습니다. 도구마다 값이 있는 열의 수가 달라 열 평균을 도구끼리 비교할 수 없기 때문이며, 순위는 열마다 따로 봅니다([채점](./scoring.md) 참고). 라이선스 규칙은 `AND` 와 `OR` 를 구분하고 AGPL 을 GPL 과 나눕니다. 재채점에서 바뀐 점수는 없습니다. 도달성 평가 항목의 대상 도구를 설명하는 문구를 fixture 의 `tools` 목록에 맞췄으며, 점수는 바뀌지 않았습니다.
+
+2026-12-27 변경([#36](https://github.com/sca-bench/sca-benchmark/pull/36)): 바뀐 점수는 없습니다. [도구별 결과](https://sca-bench.github.io/leaderboard/ko/tools.html) 페이지에서 도구마다 결과, 원시 출력, 정답을 한곳에서 볼 수 있습니다. 결과 요약의 낡은 수치와 위의 같은 수치를 바로잡았습니다. `scores.json` 의 9행은 도구 버전이 틀리거나 빠져 있어 고쳤습니다.
 
 ### 2026-11
 

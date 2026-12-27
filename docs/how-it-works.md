@@ -45,7 +45,7 @@ Each evaluation item fixes everything except the one thing it compares, so that 
 Results are measured in rounds, once per quarter. Within a round, tool versions, vulnerability databases and ground truth do not change.
 
 1. Test plan: the fixture list, tool versions and the database freeze date are published as an issue.
-2. Comments open: anyone can comment on the test plan issue. Individual notices to tool maintainers are planned to start in the second half of 2027.
+2. Comments open: anyone can comment on the test plan issue. The operator's policy is also to ask tool maintainers for comments on published results.
 3. Measure: the vulnerability databases are frozen on one day, then each tool runs as a separate job on the standard GitHub runner (`ubuntu-latest`, `linux/amd64`). The workflow pins the rest of the environment as well, such as the JDK, the Android SDK image and warmed dependency caches, so that a rerun gives the same scores.
 4. Gate: the combined results are compared with the previous round. A cell that is empty or dropped sharply cannot be published until the cause is recorded, for example a tool change or an environment failure.
 5. Review: the draft results are public, and anyone can comment for 14 days. This step is skipped during the startup period, until the benchmark is better known. Disputes are accepted at any time after publication.
