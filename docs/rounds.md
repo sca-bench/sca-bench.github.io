@@ -73,6 +73,8 @@ Changes of 2026-12-20 ([#34](https://github.com/sca-bench/sca-benchmark/pull/34)
 
 Changes of 2026-12-27 ([#36](https://github.com/sca-bench/sca-benchmark/pull/36)): no score changed. The [results by tool](https://sca-bench.github.io/leaderboard/tools.html) page shows each tool's results, raw output and ground truth in one place. Outdated figures in the results summary, and the same figures above, were corrected. Nine rows of `scores.json` had a wrong or missing tool version.
 
+Release of 2026-12-27 ([#37](https://github.com/sca-bench/sca-benchmark/pull/37)): the results, raw outputs and ground truth of this round, with the vulnerability database files that could be redistributed, are published as the release [round-2026-12](https://github.com/sca-bench/sca-benchmark/releases/tag/round-2026-12). No score changed. Summary cards on the leaderboard now show every tool tied at fourth place or better.
+
 ### 2026-11
 
 - The version rule changed to the latest stable release as of the snapshot date.

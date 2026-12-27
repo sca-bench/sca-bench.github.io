@@ -30,7 +30,7 @@ Every tool runs on GitHub Actions, in the `measure` workflow of the [benchmark r
 2. Each of the 10 tools then gets its own fresh runner, and the jobs run in parallel. A job installs the tool version pinned in `tools.lock`, loads the frozen databases, fills the Maven, Gradle and Go caches, then scans every fixture and keeps the raw output. Most tools run directly on the runner; BomLens runs inside its own container images, as it is meant to be used. Fixtures come from the benchmark repository, container images are pulled by their pinned sha256 hash, and builds fetch their packages from the public registries.
 3. A last job merges the 10 results, compares them with the previous round (the gate) and runs the full test suite. The results are reviewed before anything is published.
 
-Anyone can run the same workflow in a fork to reproduce the results. Vulnerability scores can differ if the databases are frozen on a different day.
+Anyone can run the same workflow in a fork to reproduce the results. To rescore a round or measure it again on your own computer, follow [Reproducing the published results](https://github.com/sca-bench/sca-benchmark/blob/main/docs/reproduce.md). Vulnerability scores can differ if the databases are frozen on a different day.
 
 ## What each evaluation item measures
 
