@@ -53,10 +53,10 @@ These results replace the ones published on 2026-12-14, which were measured on a
 - Nine new fixtures: four real applications (bat, BookStack, Caddy, Saleor), four uber JARs and one Maven project whose dependency embeds other libraries.
 - Ground truth: npm-vuln-transitive gained CVE-2026-137201, published on 2026-12-15. go-midsize dropped four modules whose code is not in the built binary.
 - grype is no longer scored on components, because its output lists only packages with matched vulnerabilities.
-- Of the 463 cells in both results, 24 have a different main metric. The 2026-12-14 results also lacked cdxgen, ORT, syft and osv-scalibr on six fixtures, and dependency-check on two. The [results summary](https://github.com/sca-bench/sca-benchmark/blob/main/reports/SUMMARY.md) (in Korean) lists every cell and its cause.
+- Of the 463 cells in both results, 35 have a different main metric. The 2026-12-14 results also lacked cdxgen, ORT, syft and osv-scalibr on six fixtures, and dependency-check on two. The [results summary](https://github.com/sca-bench/sca-benchmark/blob/main/reports/SUMMARY.md) (in Korean) lists every cell and its cause.
 - The first run was discarded because our copy script dropped execute permissions on some fixtures. In the adopted run, the ORT and dependency-check jobs were rerun on the same commit and databases after returning empty Maven and Gradle results.
 - Since the first 2026-12 measurement, every public fixture records its purpose, lockfile status, derivation and review, the scan target itself is not scored, and missing licenses are reported separately (`licenseMissing`).
-- BomLens averages 0.99 on the 30 source fixtures that existed before and 0.77 on the 5 new ones; trivy averages 0.53 and 0.84. The summary lists every tool.
+- BomLens averages 0.99 on the 30 source fixtures that existed before and 0.78 on the 5 new ones; trivy averages 0.53 and 0.85. The summary lists every tool.
 - cve-bin-tool was prepared but not measured, because its vulnerability database could not be built from NVD.
 
 Correction: trivy's score on go-reach-called-bin (called vulnerabilities kept, 0) was wrong in rounds 2026-10 and 2026-11 and in the 2026-12-14 results. The benchmark ran trivy with the `fs` target, which does not read Go binaries, instead of `rootfs`. This was our error, not a trivy defect. The corrected score is 1.00.
@@ -70,6 +70,8 @@ Corrections of 2026-12-18 ([#31](https://github.com/sca-bench/sca-benchmark/pull
 Corrections of 2026-12-20 ([#33](https://github.com/sca-bench/sca-benchmark/pull/33)): the scanned project itself is now left out of scoring whatever purl type a tool gives it. ORT reports projects as pkg:gradle, pkg:pnpm and pkg:gomod, which did not match the project entries in the ground truth and counted as false positives. Precision changes in 8 ORT cells, 3 OSV-SCALIBR cells and 1 syft cell (for example ORT on pnpm-workspace 0.5 to 0.75 and on go-vuln-subpackage 0.833 to 1). The tool settings page now states how ORT is run: the analyzer and the CycloneDX reporter only, with no repository configuration.
 
 Changes of 2026-12-20 ([#34](https://github.com/sca-bench/sca-benchmark/pull/34), [#35](https://github.com/sca-bench/sca-benchmark/pull/35)): category tables no longer have an overall column, because tools have values in different numbers of columns and the column averages could not be compared between tools. Each column is ranked on its own (see [Scoring](./scoring.md)). The license rules now tell `AND` from `OR` and keep AGPL apart from GPL. No score changed when rescored. The wording on which tools the reachability axis covers now matches the `tools` lists of the fixtures, also without changing any score.
+
+Changes of 2026-12-27 ([#36](https://github.com/sca-bench/sca-benchmark/pull/36)): no score changed. The [results by tool](https://sca-bench.github.io/leaderboard/tools.html) page shows each tool's results, raw output and ground truth in one place. Outdated figures in the results summary, and the same figures above, were corrected. Nine rows of `scores.json` had a wrong or missing tool version.
 
 ### 2026-11
 
