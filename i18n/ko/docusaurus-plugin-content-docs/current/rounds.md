@@ -73,6 +73,8 @@ sidebar_position: 6
 
 2026-12-27 변경([#36](https://github.com/sca-bench/sca-benchmark/pull/36)): 바뀐 점수는 없습니다. [도구별 결과](https://sca-bench.github.io/leaderboard/ko/tools.html) 페이지에서 도구마다 결과, 원시 출력, 정답을 한곳에서 볼 수 있습니다. 결과 요약의 낡은 수치와 위의 같은 수치를 바로잡았습니다. `scores.json` 의 9행은 도구 버전이 틀리거나 빠져 있어 고쳤습니다.
 
+2026-12-27 릴리스([#37](https://github.com/sca-bench/sca-benchmark/pull/37)): 이 회차의 결과, 원시 출력, 정답과 재배포할 수 있는 취약점 DB 파일을 [round-2026-12](https://github.com/sca-bench/sca-benchmark/releases/tag/round-2026-12) 릴리스로 게시했습니다. 바뀐 점수는 없습니다. 리더보드 요약 카드는 4위 안의 동점 도구를 모두 보여 줍니다.
+
 ### 2026-11
 
 - 버전 선정 규칙을 스냅샷 날짜 기준 최신 정식 릴리스로 바꿨습니다.
